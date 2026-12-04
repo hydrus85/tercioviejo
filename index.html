@@ -688,6 +688,132 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 
 </style>
+<style id="battle-simulator-styles">
+.battle-workspace { --battle-a: #84b9ee; --battle-b: #eea492; display: block; overflow-y: auto; overscroll-behavior: contain; }
+.battle-workspace[hidden] { display: none; }
+.battle-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.battle-heading h1 { margin-bottom: 8px; }
+.battle-intro { max-width: 760px; margin: 0; color: var(--label-text); line-height: 1.65; }
+.battle-model-badge { flex: 0 0 auto; padding: 7px 11px; border: 1px solid var(--edge); border-radius: 4px; background: var(--label); color: var(--gold-text); font-size: 13px; }
+.battle-armies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 24px; }
+.battle-army { min-width: 0; padding: 18px; border: 1px solid var(--edge); border-top: 3px solid var(--battle-a); border-radius: 5px; background: var(--cell); }
+.battle-army-b { border-top-color: var(--battle-b); }
+.battle-army-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.battle-army-heading > div { display: flex; align-items: center; gap: 10px; }
+.battle-army-heading h2 { margin: 0; color: var(--text); font-size: 19px; }
+.battle-side-marker { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--battle-a); border-radius: 50%; color: var(--battle-a); font-weight: bold; }
+.battle-army-b .battle-side-marker { border-color: var(--battle-b); color: var(--battle-b); }
+.battle-total { margin: 0; color: var(--label-text); font-size: 13px; white-space: nowrap; }
+.battle-total.is-invalid { color: #ffb6a7; }
+.battle-groups { display: grid; gap: 10px; }
+.battle-group { display: grid; grid-template-columns: minmax(0, 1fr) 78px 32px; align-items: end; gap: 10px; }
+.battle-group button, .battle-actions button, .battle-add, .battle-picker button { font: inherit; }
+.battle-unit-choice { min-width: 0; width: 100%; min-height: 70px; display: flex; align-items: center; gap: 11px; padding: 10px; text-align: left; background: var(--portrait); border: 1px solid var(--edge); border-radius: 4px; color: var(--text); cursor: pointer; }
+.battle-unit-choice:hover { border-color: var(--gold); background: var(--label); }
+.battle-unit-image { flex: 0 0 42px; width: 42px; height: 42px; object-fit: contain; }
+.battle-unit-placeholder { display: inline-grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; background: var(--heading); color: var(--gold-text); border-radius: 3px; font-size: 22px; }
+.battle-unit-description { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.battle-unit-name { font-weight: bold; overflow-wrap: anywhere; }
+.battle-unit-type { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.battle-choice-indicator { color: var(--gold); font-size: 14px; }
+.battle-quantity { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
+.battle-quantity input { box-sizing: border-box; width: 100%; min-height: 40px; padding: 8px 6px; border: 1px solid var(--edge); border-radius: 4px; background: var(--page); color: var(--text); font: inherit; font-size: 15px; }
+.battle-quantity input[aria-invalid="true"] { border-color: #ef9b8c; }
+.battle-remove { width: 32px; min-height: 40px; padding: 0; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; font-size: 23px !important; }
+.battle-remove:hover { color: #ffc0ae; border-color: var(--edge); background: var(--heading); }
+.battle-add { margin-top: 14px; padding: 9px 12px; border: 1px solid var(--edge); border-radius: 4px; color: var(--gold-text); background: var(--label); cursor: pointer; }
+.battle-add:hover { border-color: var(--gold); }
+.battle-add:disabled { opacity: .5; cursor: default; }
+.battle-army-warning { margin: 10px 0 0; color: #ffb7a6; font-size: 13px; line-height: 1.5; }
+.battle-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0 16px; }
+.battle-actions button { min-height: 40px; padding: 10px 15px; border-radius: 4px; cursor: pointer; }
+.battle-primary { border: 1px solid var(--gold); background: var(--gold); color: #151a22; font-weight: bold !important; }
+.battle-primary:hover { background: var(--gold-text); }
+.battle-primary:disabled { opacity: .65; cursor: progress; }
+.battle-secondary { background: var(--label); border: 1px solid var(--edge); color: var(--text); }
+.battle-secondary:hover { background: var(--heading); border-color: var(--gold); }
+.battle-limit { margin: 0 0 0 auto; color: var(--muted); font-size: 13px; }
+.battle-feedback { padding: 12px 14px; border: 1px solid var(--edge); background: var(--label); border-radius: 4px; color: var(--label-text); line-height: 1.5; }
+.battle-feedback.is-error { border-color: #965c56; color: #ffd2c6; }
+.battle-model-details { padding: 13px 15px; border: 1px solid var(--edge); border-radius: 4px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+.battle-model-details summary { color: var(--label-text); cursor: pointer; }
+.battle-model-details p { max-width: 1100px; margin: 10px 0 0; }
+.battle-model-details ul { padding-left: 20px; }
+.battle-result { margin-top: 28px; border-top: 1px solid var(--gold); padding-top: 23px; }
+.battle-result-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.battle-eyebrow { margin: 0 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.battle-result-heading h2 { margin: 0; font-size: clamp(24px, 2.4vw, 32px); color: var(--gold-text); }
+.battle-result-heading > div > p:last-child { margin: 8px 0 0; color: var(--label-text); }
+.battle-result[data-winner="A"] .battle-result-heading h2 { color: var(--battle-a); }
+.battle-result[data-winner="B"] .battle-result-heading h2 { color: var(--battle-b); }
+.battle-duration { display: grid; gap: 3px; text-align: right; white-space: nowrap; }
+.battle-duration span { color: var(--muted); font-size: 13px; }
+.battle-duration strong { font-size: 24px; color: var(--text); }
+.battle-outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 20px 0; }
+.battle-outcome { min-width: 0; border: 1px solid var(--edge); border-radius: 4px; overflow: hidden; background: var(--cell); }
+.battle-outcome header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 14px; background: var(--label); border-bottom: 1px solid var(--edge); }
+.battle-outcome h3 { margin: 0; color: var(--battle-a); font-size: 16px; }
+.battle-outcome-b h3 { color: var(--battle-b); }
+.battle-outcome header p { margin: 0; color: var(--label-text); font-size: 13px; }
+.battle-outcome-table-wrap { overflow-x: auto; }
+.battle-outcome table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.battle-outcome th, .battle-outcome td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--edge); }
+.battle-outcome tr:last-child td { border-bottom: 0; }
+.battle-outcome th { color: var(--muted); background: var(--portrait); font-weight: normal; }
+.battle-outcome th:first-child, .battle-outcome td:first-child { text-align: left; }
+.battle-result-unit { display: flex; align-items: center; gap: 8px; }
+.battle-result-unit img { width: 27px; height: 27px; object-fit: contain; }
+.battle-chart { margin: 22px 0; border: 1px solid var(--edge); border-radius: 4px; background: var(--cell); padding: 17px; }
+.battle-chart figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; color: var(--label-text); font-size: 14px; }
+.battle-chart figcaption span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.battle-chart i { display: inline-block; height: 3px; width: 18px; margin-left: 8px; }
+.battle-legend-a { background: var(--battle-a); }
+.battle-legend-b { background: var(--battle-b); }
+.battle-chart svg { display: block; width: 100%; max-height: 265px; overflow: visible; }
+.battle-chart .battle-chart-axis { stroke: var(--edge); stroke-width: 1; }
+.battle-chart .battle-chart-label { fill: var(--muted); font: 12px Arial, sans-serif; }
+.battle-chart .battle-chart-a { stroke: var(--battle-a); }
+.battle-chart .battle-chart-b { stroke: var(--battle-b); }
+.battle-picker { box-sizing: border-box; width: min(660px, calc(100vw - 28px)); max-height: min(760px, calc(100dvh - 28px)); padding: 0; border: 1px solid var(--gold); border-radius: 5px; background: var(--cell); color: var(--text); }
+.battle-picker::backdrop { background: #070b13c9; }
+.battle-picker-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 16px 18px; background: var(--label); }
+.battle-picker-heading h2 { margin: 0; font-size: 20px; color: var(--gold-text); }
+.battle-picker-close { border: 1px solid var(--edge); border-radius: 4px; padding: 7px 10px; background: transparent; color: var(--text); cursor: pointer; }
+.battle-picker-search-wrap { padding: 15px 18px 10px; }
+.battle-picker-search { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid var(--edge); border-radius: 4px; background: var(--page); color: var(--text); font: inherit; font-size: 16px; }
+.battle-picker-help { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.battle-picker-list { overflow-y: auto; max-height: min(540px, calc(100dvh - 230px)); padding: 0 10px 12px; }
+.battle-picker-option { display: flex; align-items: center; gap: 11px; box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+.battle-picker-option:hover, .battle-picker-option:focus-visible { background: var(--heading); border-color: var(--gold); outline: none; }
+.battle-picker-option.is-selected { border-color: var(--gold); background: var(--label); }
+.battle-picker-option:disabled { opacity: .55; cursor: default; }
+.battle-picker-option:disabled:hover { background: transparent; border-color: transparent; }
+.battle-picker-empty { padding: 20px 10px; color: var(--muted); }
+.battle-workspace button:focus-visible, .battle-workspace input:focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
+.battle-workspace [hidden], .battle-picker [hidden] { display: none !important; }
+@media (max-width: 850px) {
+  .battle-heading { flex-direction: column; }
+  .battle-armies, .battle-outcomes { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .battle-limit { flex-basis: 100%; margin: 2px 0 0; }
+}
+@media (max-width: 480px) {
+  .battle-army { padding: 12px; }
+  .battle-army-heading { align-items: flex-start; gap: 8px; }
+  .battle-army-heading h2 { font-size: 18px; }
+  .battle-total { font-size: 12px; }
+  .battle-group { grid-template-columns: minmax(0, 1fr) 65px 26px; gap: 7px; }
+  .battle-unit-choice { padding: 8px; gap: 7px; min-height: 74px; }
+  .battle-unit-image, .battle-unit-placeholder { width: 32px; height: 32px; flex-basis: 32px; }
+  .battle-unit-name { font-size: 13px; }
+  .battle-unit-type { font-size: 11px; }
+  .battle-remove { width: 26px; }
+  .battle-result-heading { align-items: flex-start; flex-direction: column; }
+  .battle-duration { text-align: left; }
+  .battle-outcome th, .battle-outcome td { padding: 9px 8px; font-size: 12px; }
+  .battle-chart { padding: 12px; }
+}
+
+</style>
 </head>
 <body>
   <div class="site-shell">
@@ -695,6 +821,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
     <nav class="site-nav" aria-label="Navegación principal">
     <div class="site-tabs" role="tablist" aria-label="Apartados de Age of Empires IV">
       <button type="button" class="site-tab" id="tab-comparison" role="tab" aria-selected="true" aria-controls="panel-comparison" data-section="comparador">Comparador de unidades</button>
+      <button type="button" class="site-tab" id="tab-battle" role="tab" aria-selected="false" aria-controls="panel-battle" tabindex="-1" data-section="simulador-de-batalla">Simulador de batalla</button>
       <button type="button" class="site-tab" id="tab-rates" role="tab" aria-selected="false" aria-controls="panel-rates" tabindex="-1" data-section="tasas-de-recoleccion">Tasas de recolección</button>
       <button type="button" class="site-tab" id="tab-starting" role="tab" aria-selected="false" aria-controls="panel-starting" tabindex="-1" data-section="recursos-iniciales">Recursos iniciales</button>
       <button type="button" class="site-tab" id="tab-water" role="tab" aria-selected="false" aria-controls="panel-water" tabindex="-1" data-section="agua">Agua</button>
@@ -775,7 +902,72 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
       <noscript>Activa JavaScript para seleccionar y comparar las unidades.</noscript>
     </section>
   </section>
-  <section class="workspace rates-workspace" id="panel-rates" role="tabpanel" aria-labelledby="tab-rates" hidden>
+    <section class="workspace battle-workspace" id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" hidden>
+    <header class="page-header battle-heading">
+      <div>
+        <h1>Simulador de batalla</h1>
+        <p class="battle-intro">Elige las unidades y cantidades de cada ejército y compara el resultado estimado del enfrentamiento.</p>
+      </div>
+      <span class="battle-model-badge">Unidades terrestres · Datos base</span>
+    </header>
+
+    <div class="battle-armies">
+      <section class="battle-army battle-army-a" aria-labelledby="battle-army-title-a">
+        <header class="battle-army-heading">
+          <div><span class="battle-side-marker" aria-hidden="true">A</span><h2 id="battle-army-title-a">Ejército A</h2></div>
+          <p id="battle-total-a" class="battle-total">0 / 300 unidades</p>
+        </header>
+        <div id="battle-army-a" class="battle-groups"></div>
+        <button id="battle-add-a" class="battle-add" type="button">Añadir tipo de unidad</button>
+        <p id="battle-army-warning-a" class="battle-army-warning" hidden></p>
+      </section>
+      <section class="battle-army battle-army-b" aria-labelledby="battle-army-title-b">
+        <header class="battle-army-heading">
+          <div><span class="battle-side-marker" aria-hidden="true">B</span><h2 id="battle-army-title-b">Ejército B</h2></div>
+          <p id="battle-total-b" class="battle-total">0 / 300 unidades</p>
+        </header>
+        <div id="battle-army-b" class="battle-groups"></div>
+        <button id="battle-add-b" class="battle-add" type="button">Añadir tipo de unidad</button>
+        <p id="battle-army-warning-b" class="battle-army-warning" hidden></p>
+      </section>
+    </div>
+
+    <div class="battle-actions">
+      <button id="battle-run" class="battle-primary" type="button">Simular batalla</button>
+      <button id="battle-cancel" class="battle-secondary" type="button" hidden>Cancelar cálculo</button>
+      <button id="battle-swap" class="battle-secondary" type="button">Intercambiar ejércitos</button>
+      <button id="battle-example" class="battle-secondary" type="button">Cargar ejemplo</button>
+      <button id="battle-clear" class="battle-secondary" type="button">Limpiar</button>
+      <p class="battle-limit">Hasta 300 unidades por ejército y 12 tipos.</p>
+    </div>
+    <p id="battle-status" class="battle-feedback" role="status" aria-live="polite" hidden></p>
+
+    <details class="battle-model-details">
+      <summary>Cómo interpretar la estimación</summary>
+      <p>Enfrentamiento frontal en terreno abierto, con los valores base de las unidades seleccionadas. Se tienen en cuenta la vida, las armaduras, el daño y las bonificaciones contra tipos de unidad.</p>
+      <p>No incluye tecnologías, habilidades activas, curación, auras, daño de área, carga inicial, muro de lanzas ni control manual. Las unidades sin datos suficientes o fuera de este modelo aparecen desactivadas en el selector. El resultado orienta una comparación; no reproduce una partida del juego.</p>
+      <p id="battle-coverage"></p>
+    </details>
+
+    <section id="battle-result" class="battle-result" aria-labelledby="battle-result-title" hidden>
+      <header class="battle-result-heading">
+        <div><p class="battle-eyebrow">Resultado estimado</p><h2 id="battle-result-title"></h2><p id="battle-result-description"></p></div>
+        <div class="battle-duration"><span>Duración estimada</span><strong id="battle-duration"></strong></div>
+      </header>
+      <div class="battle-outcomes">
+        <section id="battle-outcome-a" class="battle-outcome battle-outcome-a" aria-label="Resultado del ejército A"></section>
+        <section id="battle-outcome-b" class="battle-outcome battle-outcome-b" aria-label="Resultado del ejército B"></section>
+      </div>
+      <figure id="battle-chart" class="battle-chart" hidden>
+        <figcaption>Evolución de las unidades en combate <span><i class="battle-legend-a"></i> Ejército A <i class="battle-legend-b"></i> Ejército B</span></figcaption>
+        <div id="battle-chart-drawing"></div>
+      </figure>
+      <details id="battle-result-warnings" class="battle-model-details" hidden><summary>Observaciones de esta simulación</summary><ul id="battle-result-warning-list"></ul></details>
+    </section>
+  </section>
+
+
+<section class="workspace rates-workspace" id="panel-rates" role="tabpanel" aria-labelledby="tab-rates" hidden>
     <div class="rates-key" id="rates-key" aria-label="Leyenda de la tabla"></div>
     <div class="table-scroll" id="rates-scroll" role="region" aria-label="Tabla de tasas de recolección desplazable" tabindex="0">
       <table id="rates-table" class="rates-table">
@@ -2402,6 +2594,799 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
   }).observe(table, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-note', 'data-note-heading', 'hidden'] });
   const panel = table.closest('[role="tabpanel"]');
   if (panel) new MutationObserver(() => { if (panel.hidden) hide(); }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+})();
+
+</script>
+<script id="battle-profiles-script">
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.AoE4BattleProfiles = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  // Classification and unsupported area effects verified against game build 17.1.12388.
+  // Health, damage, armor, intervals, ranges and prices always come from the workbook data.
+  const verified = {"7":{"name":"Akinji","english":"Akinji","tags":["archer","cavalry","ranged"],"area":false},"8":{"name":"Akinji de élite","english":"Elite Akinji","tags":["archer","cavalry","ranged"],"area":false},"9":{"name":"Akinji veterano","english":"Veteran Akinji","tags":["archer","cavalry","ranged"],"area":false},"10":{"name":"Aldeano","english":"Villager","tags":["worker"],"area":false},"11":{"name":"Aldeano dorado","english":"Gilded Villager","tags":["worker"],"area":false},"12":{"name":"Arbalestero","english":"Arbalétrier","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"13":{"name":"Arbalestero de élite","english":"Elite Arbalétrier","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"14":{"name":"Ariete","english":"Battering Ram","tags":["archer_ship","ranged","siege"],"area":false},"15":{"name":"Ariete de la torre del reloj","english":"Clocktower Battering Ram","tags":["siege"],"area":false},"16":{"name":"Arquero","english":"Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"17":{"name":"Arquero a caballo","english":"Horse Archer","tags":["archer","cavalry","ranged"],"area":false},"18":{"name":"Arquero a caballo de élite","english":"Elite Horse Archer","tags":["archer","cavalry","ranged"],"area":false},"19":{"name":"Arquero a camello","english":"Camel Archer","tags":["archer","camel","cavalry","ranged"],"area":false},"20":{"name":"Arquero a camello de élite","english":"Elite Camel Archer","tags":["archer","camel","cavalry","ranged"],"area":false},"21":{"name":"Arquero a camello veterano","english":"Veteran Camel Archer","tags":["archer","camel","cavalry","ranged"],"area":false},"22":{"name":"Arquero de élite","english":"Elite Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"23":{"name":"Arquero de tiro largo","english":"Longbowman","tags":["archer","infantry","infantry_light","ranged"],"area":false},"24":{"name":"Arquero de tiro largo de élite","english":"Elite Longbowman","tags":["archer","infantry","infantry_light","ranged"],"area":false},"25":{"name":"Arquero de tiro largo veterano","english":"Veteran Longbowman","tags":["archer","infantry","infantry_light","ranged"],"area":false},"26":{"name":"Arquero dorado","english":"Gilded Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"27":{"name":"Arquero dorado de élite","english":"Elite Gilded Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"28":{"name":"Arquero dorado veterano","english":"Veteran Gilded Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"29":{"name":"Arquero veterano","english":"Veteran Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"30":{"name":"Artillera musofadi","english":"Musofadi Gunner","tags":["gunpowder","infantry","ranged"],"area":false},"31":{"name":"Artillero manual","english":"Handcannoneer","tags":["archer","gunpowder","infantry","ranged"],"area":false},"32":{"name":"Artillero manual dorado","english":"Gilded Handcannoneer","tags":["gunpowder","infantry","ranged"],"area":false},"33":{"name":"Incursor del desierto","english":"Desert Raider","tags":["archer","camel","cavalry","ranged"],"area":false},"34":{"name":"Incursor del desierto de élite","english":"Elite Desert Raider","tags":["archer","camel","cavalry","ranged"],"area":false},"35":{"name":"Ashigaru con cañón de mano","english":"Handcannon Ashigaru","tags":["gunpowder","infantry","ranged"],"area":false},"36":{"name":"Bagala","english":"Baghlah","tags":["naval_unit"],"area":false},"37":{"name":"Ballestero","english":"Crossbowman","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"38":{"name":"Ballestero de élite","english":"Elite Crossbowman","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"39":{"name":"Ballestero dorado","english":"Gilded Crossbowman","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"40":{"name":"Ballestero dorado de élite","english":"Elite Gilded Crossbowman","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"41":{"name":"Baochuan","english":"Baochuan","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"42":{"name":"Barca de pesca","english":"Fishing Boat","tags":["naval_unit","ranged","worker"],"area":false},"43":{"name":"Barco comercial Lodya","english":"Lodya Trade Ship","tags":["naval_unit","worker"],"area":false},"44":{"name":"Barco de ataque Lodya","english":"Lodya Attack Ship","tags":["naval_unit"],"area":false},"45":{"name":"Barco de demolición","english":"Demolition Ship","tags":["naval_fireship","naval_unit"],"area":true},"46":{"name":"Barco de demolición Lodya","english":"Lodya Demolition Ship","tags":["naval_fireship","naval_unit"],"area":true},"47":{"name":"Barco de pesca Lodya","english":"Lodya Fishing Boat","tags":["naval_unit","worker"],"area":false},"48":{"name":"Barco de transporte","english":"Transport Ship","tags":["naval_unit"],"area":false},"49":{"name":"Barco de transporte Lodya","english":"Lodya Transport Ship","tags":["naval_unit"],"area":false},"50":{"name":"Barco mercante","english":"Trade Ship","tags":["naval_unit","worker"],"area":false},"51":{"name":"Batú Kan (feudal)","english":"Batu Khan","tags":["cavalry","cavalry_armored","heavy","melee","ranged"],"area":false},"54":{"name":"Bombarda","english":"Bombard","tags":["gunpowder","siege"],"area":true},"55":{"name":"Bombarda de la torre del reloj","english":"Clocktower Bombard","tags":["gunpowder","siege"],"area":true},"56":{"name":"Cab. Orden teutónica","english":"Teutonic Knight","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"57":{"name":"Caballería szlachta","english":"Szlachta Cavalry","tags":["cavalry","melee"],"area":false},"58":{"name":"Caballero","english":"Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"59":{"name":"Caballero de élite","english":"Elite Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"60":{"name":"Caballero dorado","english":"Gilded Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"61":{"name":"Caballero dorado de élite","english":"Elite Gilded Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"62":{"name":"Caballero hospitalario","english":"Hospitaller Knight","tags":["infantry","melee"],"area":false},"63":{"name":"Caballero hospitalario de élite","english":"Elite Hospitaller Knight","tags":["infantry","melee"],"area":false},"64":{"name":"Caballero hospitalario veterano","english":"Veteran Hospitaller Knight","tags":["infantry","melee"],"area":false},"65":{"name":"Caballero real","english":"Royal Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"66":{"name":"Caballero real de élite","english":"Elite Royal Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"67":{"name":"Caballero real veterano","english":"Veteran Royal Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"68":{"name":"Campeón de élite de Juana","english":"Jeanne's Elite Champion","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"69":{"name":"Campeón de Juana","english":"Jeanne's Champion","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"70":{"name":"Cañón","english":"Cannon","tags":["gunpowder","siege"],"area":true},"71":{"name":"Cañón real","english":"Royal Cannon","tags":["gunpowder","siege"],"area":true},"72":{"name":"Carraca","english":"Carrack","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"73":{"name":"Catafracto","english":"Cataphract","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"74":{"name":"Catafracto de élite","english":"Elite Cataphract","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"75":{"name":"Catapulta de contrapeso","english":"Counterweight Trebuchet","tags":["siege"],"area":false},"76":{"name":"Cazador del kan","english":"Khan's Hunter","tags":["cavalry","ranged"],"area":false},"77":{"name":"Cazador del kan de élite","english":"Elite Khan's Hunter","tags":["cavalry","ranged"],"area":false},"78":{"name":"Cazador del kan veterano","english":"Veteran Khan's Hunter","tags":["cavalry","ranged"],"area":false},"79":{"name":"Chamán","english":"Shaman","tags":[],"area":false},"80":{"name":"Chevalier confrere","english":"Chevalier Confrere","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"81":{"name":"Chevalier confrere de élite","english":"Elite Chevalier Confrere","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"82":{"name":"Chevalier confrere veterano","english":"Veteran Chevalier Confrere","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"83":{"name":"Cipayo","english":"Sipahi","tags":["cavalry","cavalry_light","melee"],"area":false},"84":{"name":"Cipayo veterano","english":"Veteran Sipahi","tags":["cavalry","cavalry_light","melee"],"area":false},"85":{"name":"Comerciante","english":"Trader","tags":["worker"],"area":false},"86":{"name":"Comerciante veneciano","english":"Venetian Trader","tags":["worker"],"area":false},"87":{"name":"Condotiero","english":"Condottiero","tags":["infantry","melee"],"area":false},"88":{"name":"Cpayo de élite","english":"Elite Sipahi","tags":["cavalry","cavalry_light","melee"],"area":false},"89":{"name":"Culebrina","english":"Culverin","tags":["gunpowder","siege"],"area":true},"90":{"name":"Derviche","english":"Dervish","tags":["archer","infantry","ranged"],"area":false},"91":{"name":"Dhow","english":"Dhow","tags":["archer_ship","naval_unit","ranged"],"area":false},"92":{"name":"Dhow explosivo","english":"Explosive Dhow","tags":["naval_fireship","naval_unit"],"area":true},"93":{"name":"Donso","english":"Donso","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"94":{"name":"Donso curtido","english":"Hardened Donso","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"95":{"name":"Donso de élite","english":"Elite Donso","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"96":{"name":"Donso veterano","english":"Veteran Donso","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"97":{"name":"Elefante de guerra","english":"War Elephant","tags":["cavalry","heavy","melee","war_elephant"],"area":true},"98":{"name":"Elefante de guerra de torre","english":"Tower Elephant","tags":["cavalry","melee","ranged","war_elephant"],"area":false},"99":{"name":"Elefante de torre","english":"Tower Elephant","tags":["cavalry","melee","ranged","war_elephant"],"area":false},"100":{"name":"Elefante de torre de élite del sultán","english":"Sultan's Elite Tower Elephant","tags":["cavalry","gunpowder","melee","ranged","war_elephant"],"area":false},"101":{"name":"Enjambre de abejas","english":"Nest of Bees","tags":["gunpowder","siege"],"area":true},"102":{"name":"Enjambre de abejas de la torre del reloj","english":"Clocktower Nest of Bees","tags":["gunpowder","siege"],"area":true},"103":{"name":"Erudito","english":"Scholar","tags":[],"area":false},"104":{"name":"Escaramuzador zenete","english":"Genitour","tags":["archer","cavalry","ranged"],"area":false},"105":{"name":"Escaramuzador zenete de élite","english":"Elite Genitour","tags":["archer","cavalry","ranged"],"area":false},"106":{"name":"Espingarda","english":"Springald","tags":["siege"],"area":false},"107":{"name":"Espingarda de la torre del reloj","english":"Clocktower Springald","tags":["siege"],"area":false},"108":{"name":"Explorador","english":"Scout","tags":["cavalry","melee","scout"],"area":false},"109":{"name":"Explorador de vanguardia","english":"Vanguard Scout","tags":["cavalry","melee","scout"],"area":false},"110":{"name":"Explorador de wynguard (6 unidades)","english":"Wynguard Rangers","tags":["archer","infantry","ranged"],"area":false},"111":{"name":"Explorador guerrero","english":"Warrior Scout","tags":["cavalry","melee","scout"],"area":false},"112":{"name":"Explorador guerrero de élite","english":"Elite Warrior Scout","tags":["cavalry","melee","scout"],"area":false},"113":{"name":"Explorador guerrero veterano","english":"Veteran Warrior Scout","tags":["cavalry","melee","scout"],"area":false},"114":{"name":"Fuego griego","english":"Cheirosiphon","tags":["siege"],"area":true},"115":{"name":"Galeaza","english":"Galleass","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"116":{"name":"Galera","english":"Galley","tags":["archer_ship","naval_unit","ranged"],"area":false},"117":{"name":"Galera veneciana","english":"Venetian Galley","tags":["massive","naval_unit","ranged"],"area":false},"118":{"name":"Genovés ballestero","english":"Genoese Crossbowman","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"119":{"name":"Genovés ballestero de élite","english":"Elite Genoese Crossbowman","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"120":{"name":"Ghulam","english":"Ghulam","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"121":{"name":"Ghulam de élite","english":"Elite Ghulam","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"122":{"name":"Gran bombarda","english":"Great Bombard","tags":["gunpowder","siege"],"area":true},"123":{"name":"Granadero","english":"Grenadier","tags":["gunpowder","infantry","ranged"],"area":true},"124":{"name":"Granadero primitivo","english":"Early Grenadier","tags":["gunpowder","infantry","ranged"],"area":true},"125":{"name":"Guardia de élite varega","english":"Elite Varangian Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"126":{"name":"Guardia de palacio","english":"Palace Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"127":{"name":"Guardia de palacio de élite","english":"Elite Palace Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"128":{"name":"Guardia de palacio inicial","english":"Early Palace Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"129":{"name":"Guardia del conde","english":"Earl's Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":true},"130":{"name":"Guardia del conde de élite","english":"Elite Earl's Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":true},"131":{"name":"Guardia imperial","english":"Imperial Guard","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"132":{"name":"Guardia varego primitivo","english":"Early Varangian Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"133":{"name":"Guardia varego","english":"Varangian Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"134":{"name":"Guardia varego de élite","english":"Elite Varangian Guard","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"135":{"name":"Guerrera musofadi","english":"Musofadi Warrior","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"136":{"name":"Guerrera musofadi de élite","english":"Elite Musofadi Warrior","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"137":{"name":"Guerrera musofadi veterano","english":"Veteran Musofadi Warrior","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"138":{"name":"Guerrero libre","english":"Freeborn Warrior","tags":["infantry","melee","melee_infantry"],"area":false},"139":{"name":"Guerrero libre de élite","english":"Elite Freeborn Warrior","tags":["infantry","melee","melee_infantry"],"area":false},"140":{"name":"Guerrero musofadi de Mansa","english":"Mansa Musofadi Warrior","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"141":{"name":"Guerrero musofadi de Mansa de élite","english":"Elite Mansa Musofadi Warrior","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"142":{"name":"Guerrero musofadi de Mansa veterano","english":"Veteran Mansa Musofadi Warrior","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"143":{"name":"Hermano templario","english":"Templar Brother","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"144":{"name":"Hermano templario de élite","english":"Elite Templar Brother","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"145":{"name":"Hombre de armas dorado","english":"Gilded Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"146":{"name":"Hobelar","english":"Hobelar","tags":["cavalry","cavalry_light","melee"],"area":false},"147":{"name":"Hombre de armas","english":"Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"148":{"name":"Hombre de armas de élite","english":"Elite Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"149":{"name":"Hombre de armas de vanguardia","english":"Vanguard Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"150":{"name":"Hombre de armas dorado de élite","english":"Elite Gilded Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"151":{"name":"Hombre de armas dorado temprano","english":"Early Gilded Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"152":{"name":"Hui hui pao","english":"Huihui Pao","tags":["siege"],"area":false},"153":{"name":"Imán","english":"Imam","tags":[],"area":false},"154":{"name":"Incursor del desierto veterano","english":"Veteran Desert Raider","tags":["archer","camel","cavalry","ranged"],"area":false},"155":{"name":"Incursor Gazi","english":"Ghazi Raider","tags":["cavalry","cavalry_light","melee"],"area":false},"156":{"name":"Incursor Gazi de élite","english":"Elite Ghazi Raider","tags":["cavalry","cavalry_light","melee"],"area":false},"157":{"name":"Incursor Gazi veterano","english":"Veteran Ghazi Raider","tags":["cavalry","cavalry_light","melee"],"area":false},"158":{"name":"Incursor yuan","english":"Yuan Raider","tags":["cavalry","cavalry_light","melee"],"area":false},"159":{"name":"Jabalinero de Mansa","english":"Mansa Javelineer","tags":["infantry","infantry_light","ranged"],"area":false},"160":{"name":"Jabalinero de Mansa de élite","english":"Elite Mansa Javelineer","tags":["infantry","infantry_light","ranged"],"area":false},"161":{"name":"Jabalinero de Mansa veterano","english":"Veteran Mansa Javelineer","tags":["infantry","infantry_light","ranged"],"area":false},"162":{"name":"Jabeque","english":"Xebec","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"163":{"name":"Jenízaro","english":"Janissary","tags":["gunpowder","infantry","infantry_light","light_gunpowder","light_gunpowder_infantry","ranged"],"area":false},"164":{"name":"Jenízaro de élite","english":"Elite Janissary","tags":["gunpowder","infantry","infantry_light","light_gunpowder","light_gunpowder_infantry","ranged"],"area":false},"165":{"name":"Jinete","english":"Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"166":{"name":"Jinete de camello","english":"Camel Rider","tags":["cavalry","melee"],"area":false},"167":{"name":"Jinete de camello de élite","english":"Elite Camel Rider","tags":["cavalry","melee"],"area":false},"168":{"name":"Jinete de élite","english":"Elite Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"169":{"name":"Jinete de élite de juana","english":"Jeanne's Elite Rider","tags":["cavalry","cavalry_light","melee"],"area":false},"170":{"name":"Jinete de juana","english":"Jeanne's Rider","tags":["cavalry","cavalry_light","melee"],"area":false},"171":{"name":"Jinete dorado","english":"Gilded Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"172":{"name":"Jinete dorado de élite","english":"Elite Gilded Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"173":{"name":"Jinete dorado veterano","english":"Veteran Gilded Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"174":{"name":"Jinete negro","english":"Black Rider","tags":["cavalry","cavalry_armored","gunpowder","heavy","ranged"],"area":false},"175":{"name":"Jinete veterano","english":"Veteran Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"176":{"name":"Juana de arco: Caballera","english":"Jeanne d'Arc - Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"177":{"name":"Junco","english":"Junk","tags":["archer_ship","naval_unit","ranged"],"area":false},"178":{"name":"Junco de guerra","english":"War Junk","tags":["massive","naval_unit","ranged"],"area":false},"179":{"name":"Junco explosivo","english":"Explosive Junk","tags":["naval_fireship","naval_unit"],"area":true},"180":{"name":"Junco ligero","english":"Light Junk","tags":["archer_ship","naval_unit","ranged"],"area":false},"181":{"name":"Kan","english":"Khan","tags":["cavalry","ranged","scout"],"area":false},"182":{"name":"Kan de élite","english":"Elite Khan","tags":["cavalry","ranged","scout"],"area":false},"183":{"name":"Kan fortalecido","english":"Hardened Khan","tags":["cavalry","ranged","scout"],"area":false},"184":{"name":"Kan veterano","english":"Veteran Khan","tags":["cavalry","ranged","scout"],"area":false},"185":{"name":"Keshik","english":"Keshik","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"186":{"name":"Keshik de élite","english":"Elite Keshik","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"187":{"name":"Keshik veterano","english":"Veteran Keshik","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"188":{"name":"Kharash","english":"Kharash","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"189":{"name":"Lacayo de wynguard (6 unidades)","english":"Wynguard Footmen","tags":["infantry","melee"],"area":false},"190":{"name":"Lancero","english":"Lancer","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"191":{"name":"Lancero (piquero)","english":"Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"192":{"name":"Lancero a camello","english":"Camel Lancer","tags":["camel","cavalry","cavalry_armored","heavy","melee"],"area":false},"193":{"name":"Lancero a camello de élite","english":"Elite Camel Lancer","tags":["camel","cavalry","cavalry_armored","heavy","melee"],"area":false},"194":{"name":"Lancero curtido","english":"Hardened Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"195":{"name":"Lancero de élite","english":"Elite Lancer","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"196":{"name":"Lancero de élite","english":"Elite Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"197":{"name":"Lancero dorado","english":"Gilded Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"198":{"name":"Lancero dorado curtido","english":"Hardened Gilded Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"199":{"name":"Lancero dorado de élite","english":"Elite Gilded Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"200":{"name":"Lancero dorado veterano","english":"Veteran Gilded Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"201":{"name":"Lancero incendiario","english":"Fire Lancer","tags":["cavalry","cavalry_light","melee"],"area":false},"202":{"name":"Lancero incendiario de élite","english":"Elite Fire Lancer","tags":["cavalry","cavalry_light","melee"],"area":false},"203":{"name":"Lancero pesado","english":"Heavy Spearman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"204":{"name":"Lancero pesado de élite","english":"Elite Heavy Spearman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"205":{"name":"Lancero veterano","english":"Veteran Spearman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"206":{"name":"Lansquenete","english":"Landsknecht","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":true},"207":{"name":"Lansquenete de élite","english":"Elite Landsknecht","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":true},"208":{"name":"Lansquenete dorado","english":"Gilded Landsknecht","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":true},"209":{"name":"Lansquenete dorado de élite","english":"Elite Gilded Landsknecht","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":true},"210":{"name":"Lanzador de jabalina","english":"Javelin Thrower","tags":["infantry","infantry_light","ranged"],"area":false},"211":{"name":"Lanzador de jabalina de élite","english":"Elite Javelin Thrower","tags":["infantry","infantry_light","ranged"],"area":false},"212":{"name":"Lanzador de jabalina veterano","english":"Veteran Javelin Thrower","tags":["infantry","infantry_light","ranged"],"area":false},"213":{"name":"Limitanei","english":"Limitanei","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"214":{"name":"Limitanei curtido","english":"Hardened Limitanei","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"215":{"name":"Limitanei de élite","english":"Elite Limitanei","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"216":{"name":"Limitanei veterano","english":"Veteran Limitanei","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"217":{"name":"Mangonel","english":"Mangonel","tags":["siege"],"area":true},"218":{"name":"Mangudai","english":"Mangudai","tags":["archer","cavalry","ranged"],"area":false},"219":{"name":"Mangudai de élite","english":"Elite Mangudai","tags":["archer","cavalry","ranged"],"area":false},"220":{"name":"Mangudai veterano","english":"Veteran Mangudai","tags":["archer","cavalry","ranged"],"area":false},"221":{"name":"Manjaniq","english":"Manjaniq","tags":["siege"],"area":true},"222":{"name":"Mehter","english":"Mehter","tags":["cavalry"],"area":false},"223":{"name":"Alabardero de la milicia","english":"Militia Halberdier","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"224":{"name":"Monje","english":"Monk","tags":[],"area":false},"225":{"name":"Monje budista","english":"Buddhist Monk","tags":[],"area":false},"226":{"name":"Monje guerrero","english":"Warrior Monk","tags":["cavalry","cavalry_light"],"area":false},"227":{"name":"Monje shaolin","english":"Shaolin Monk","tags":["infantry","melee","melee_infantry"],"area":false},"228":{"name":"Oficial imperial","english":"Imperial Official","tags":["worker"],"area":false},"229":{"name":"Onna-bugeisha","english":"Onna-Bugeisha","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"230":{"name":"Onna-bugeisha de élite","english":"Elite Onna-Bugeisha","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"231":{"name":"Onna-bugeisha veterana","english":"Veteran Onna-Bugeisha","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"232":{"name":"Onna-Musha","english":"Onna-Musha","tags":["archer","cavalry","ranged"],"area":false},"233":{"name":"Onna-Musha de élite","english":"Elite Onna-Musha","tags":["archer","cavalry","ranged"],"area":false},"234":{"name":"Ozutsu","english":"Ozutsu","tags":["gunpowder","heavy","infantry","ranged"],"area":true},"235":{"name":"Ozutsu primitivo","english":"Early Ozutsu","tags":["gunpowder","heavy","infantry","ranged"],"area":true},"236":{"name":"Ozutsu (daimyo sengoku)","english":"Ozutsu","tags":["gunpowder","heavy","infantry","ranged"],"area":true},"237":{"name":"Portaestandarte con katana","english":"Katana Bannerman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"238":{"name":"Portaestandarte uma","english":"Uma Bannerman","tags":["cavalry","cavalry_armored","heavy","infantry","melee"],"area":false},"239":{"name":"Prelado","english":"Prelate","tags":[],"area":false},"240":{"name":"Primer artillero manual","english":"Early Handcannoneer","tags":["gunpowder","infantry","ranged"],"area":false},"241":{"name":"Primer caballero","english":"Early Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"242":{"name":"Primer hombre de armas","english":"Early Man-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"243":{"name":"Primer Jinete","english":"Early Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"244":{"name":"Ribadoquín","english":"Ribauldequin","tags":["gunpowder","siege"],"area":true},"245":{"name":"Ribadoquín real","english":"Royal Ribauldequin","tags":["gunpowder","siege"],"area":true},"246":{"name":"Sacerdote sintoísta","english":"Shinto Priest","tags":[],"area":false},"247":{"name":"Samurái","english":"Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"248":{"name":"Samurái a caballo","english":"Mounted Samurai","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"249":{"name":"Samurái a caballo de élite","english":"Elite Mounted Samurai","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"250":{"name":"Samurai a caballo de élite","english":"Elite Mounted Samurai","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"251":{"name":"Samurái curtido","english":"Hardened Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"252":{"name":"Samurái de élite","english":"Elite Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"253":{"name":"Samurai a caballo","english":"Mounted Samurai","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"254":{"name":"Samurái veterano","english":"Veteran Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"255":{"name":"Sargento","english":"Serjeant","tags":["infantry","melee"],"area":false},"256":{"name":"Sargento de élite","english":"Elite Serjeant","tags":["infantry","melee"],"area":false},"257":{"name":"Sargento veterano","english":"Veteran Serjeant","tags":["infantry","melee"],"area":false},"258":{"name":"Shinobi","english":"Shinobi","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"259":{"name":"Sofa","english":"Sofa","tags":["cavalry","cavalry_light","heavy","melee"],"area":false},"260":{"name":"Sofa de élite","english":"Elite Sofa","tags":["cavalry","cavalry_light","heavy","melee"],"area":false},"261":{"name":"Sofa veterano","english":"Veteran Sofa","tags":["cavalry","cavalry_light","heavy","melee"],"area":false},"262":{"name":"Streltsí","english":"Streltsy","tags":["gunpowder","infantry","ranged"],"area":false},"263":{"name":"Torghut","english":"Torguud","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"264":{"name":"Torghut veterano","english":"Veteran Torguud","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"265":{"name":"Torghut de élite","english":"Elite Torguud","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"266":{"name":"Torre de Asedio","english":"Siege Tower","tags":["siege"],"area":false},"267":{"name":"Torre del sultán","english":"Tower of the Sultan","tags":["siege"],"area":false},"268":{"name":"Trebuchet de contrapeso de la torre del reloj","english":"Clocktower Counterweight Trebuchet","tags":["siege"],"area":false},"269":{"name":"Trebuchet de tracción","english":"Traction Trebuchet","tags":["siege"],"area":false},"270":{"name":"Urca","english":"Hulk","tags":["massive","naval_unit","ranged"],"area":false},"271":{"name":"Yeoman","english":"Yeoman","tags":["archer","infantry","infantry_light","ranged"],"area":false},"272":{"name":"Yumi Ashigaru","english":"Yumi Ashigaru","tags":["archer","infantry","infantry_light","ranged"],"area":false},"273":{"name":"Yumi Ashigaru de élite","english":"Elite Yumi Ashigaru","tags":["archer","infantry","infantry_light","ranged"],"area":false},"274":{"name":"Yumi Ashigaru veterana","english":"Veteran Yumi Ashigaru","tags":["archer","infantry","infantry_light","ranged"],"area":false},"275":{"name":"Yumi portaestandarte","english":"Yumi Bannerman","tags":["archer","heavy","infantry","infantry_light","ranged"],"area":false},"276":{"name":"Zhuge nu","english":"Zhuge Nu","tags":["crossbowman","infantry","ranged"],"area":false},"277":{"name":"Zhuge nu de élite","english":"Elite Zhuge Nu","tags":["crossbowman","infantry","ranged"],"area":false},"278":{"name":"Zhuge nu veterano","english":"Veteran Zhuge Nu","tags":["crossbowman","infantry","ranged"],"area":false},"279":{"name":"Atakebune","english":"Atakebune","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"280":{"name":"Arquero kipchak","english":"Kipchak Archer","tags":["archer","cavalry","ranged"],"area":false},"281":{"name":"Arquero kipchak de élite","english":"Elite Kipchak Archer","tags":["archer","cavalry","ranged"],"area":false},"282":{"name":"Bogmaðr","english":"Bogmaðr","tags":["archer","infantry","infantry_light","ranged"],"area":false},"283":{"name":"Bogmaðr veterano","english":"Veteran Bogmaðr","tags":["archer","infantry","infantry_light","ranged"],"area":false},"284":{"name":"Bogmaðr de élite","english":"Elite Bogmaðr","tags":["archer","infantry","infantry_light","ranged"],"area":false},"285":{"name":"Atgeirmaðr","english":"Atgeirmaðr","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"286":{"name":"Atgeirmaðr curtido","english":"Hardened Atgeirmaðr","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"287":{"name":"Atgeirmaðr veterano","english":"Veteran Atgeirmaðr","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"288":{"name":"Atgeirmaðr de élite","english":"Elite Atgeirmaðr","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"289":{"name":"Caballería slazchta","english":"Szlachta Cavalry","tags":["cavalry","melee"],"area":false},"290":{"name":"Tanegashima ashigaru","english":"Tanegashima Ashigaru","tags":["gunpowder","infantry","ranged"],"area":false},"291":{"name":"Tanegashima ashigaru de élite","english":"Elite Tanegashima Ashigaru","tags":["gunpowder","infantry","ranged"],"area":false},"292":{"name":"Samurái kanabo","english":"Kanabo Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"293":{"name":"Samurái kanabo veterano","english":"Veteran Kanabo Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"294":{"name":"Samurái kanabo de élite","english":"Elite Kanabo Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"295":{"name":"Samurái con naginata","english":"Naginata Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"296":{"name":"Samurá con naginata veterano","english":"Veteran Naginata Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"297":{"name":"Samurái con naginata curtido","english":"Hardened Naginata Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"298":{"name":"Samurái con naginata de élite","english":"Elite Naginata Samurai","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"299":{"name":"Elefante con balista","english":"Ballista Elephant","tags":["cavalry","heavy","melee","siege","war_elephant"],"area":false},"300":{"name":"Atabeg","english":"Atabeg","tags":["camel","cavalry","worker"],"area":false},"301":{"name":"Hostigador beduino","english":"Bedouin Skirmisher","tags":["infantry","infantry_light","ranged"],"area":false},"302":{"name":"Caravana comerciante","english":"Trade Caravan","tags":["worker"],"area":false},"303":{"name":"Espadachín beduino","english":"Bedouin Swordsman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"304":{"name":"Riddari","english":"Riddari","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"305":{"name":"Riddari de élite","english":"Elite Riddari","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"306":{"name":"Peregrino","english":"Pilgrim","tags":["naval_unit","worker"],"area":false},"307":{"name":"Miembro de la tribu mohe","english":"Mohe Tribesman","tags":["archer","cavalry","ranged"],"area":false},"308":{"name":"Comerciantes montados en reno","english":"Reindeer Trader","tags":["worker"],"area":false},"309":{"name":"Bóndi endurecido","english":"Hardened Bondi","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"310":{"name":"Bóndi","english":"Bondi","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"311":{"name":"Bóndi veterano","english":"Veteran Bondi","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"312":{"name":"Bóndi de élite","english":"Elite Bondi","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"313":{"name":"Berserker","english":"Berserker","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"314":{"name":"Berserker endurecido","english":"Hardened Berserker","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"315":{"name":"Berserker veterano","english":"Veteran Berserker","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"316":{"name":"Berserker de élite","english":"Elite Berserker","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"317":{"name":"Hirdman primitivo","english":"Early Hirdman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"318":{"name":"Hirdman","english":"Hirdman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"319":{"name":"Hirdman de élite","english":"Elite Hirdman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"320":{"name":"Ballesteros skane","english":"Skåne Crossbowmen","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"321":{"name":"Ballesteros skane de élite","english":"Elite Skåne Crossbowmen","tags":["crossbowman","infantry","infantry_light","ranged"],"area":false},"322":{"name":"Caballero de jutlandia","english":"Jylland Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"323":{"name":"Caballero de jutlandia de élite","english":"Elite Jylland Knight","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"324":{"name":"Langskip","english":"Longship","tags":["archer_ship","naval_unit","ranged"],"area":false},"325":{"name":"Drakkar","english":"Drakkar","tags":["massive","naval_unit","ranged"],"area":false},"326":{"name":"Escudera","english":"Shield Maiden","tags":["heavy","infantry","infantry_light","ranged"],"area":false},"327":{"name":"Völur","english":"Völur","tags":[],"area":false},"328":{"name":"Kirkman","english":"Kirkman","tags":[],"area":false},"329":{"name":"Guillie","english":"Ghillie","tags":["cavalry","melee","scout"],"area":false},"330":{"name":"Piquero","english":"Pikeman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"331":{"name":"Piquero endurecido","english":"Hardened Pikeman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"332":{"name":"Piquero veterano","english":"Veteran Pikeman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"333":{"name":"Piquero de élite","english":"Elite Pikeman","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"334":{"name":"Daimyo (feudal)","english":"Daimyo","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"335":{"name":"Daimyo (castillos)","english":"Daimyo","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"336":{"name":"Daimyo (imperial)","english":"Daimyo","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"337":{"name":"Caballería yari","english":"Yari Cavalry","tags":["cavalry","cavalry_light","melee"],"area":false},"338":{"name":"Caballería yari veterana","english":"Veteran Yari Cavalry","tags":["cavalry","cavalry_light","melee"],"area":false},"339":{"name":"Caballería yari de élite","english":"Elite Yari Cavalry","tags":["cavalry","cavalry_light","melee"],"area":false},"340":{"name":"Gallowglass","english":"Gallowglass","tags":["heavy","infantry","melee","melee_infantry"],"area":true},"341":{"name":"Gallowglass de élite","english":"Elite Gallowglass","tags":["heavy","infantry","melee","melee_infantry"],"area":true},"342":{"name":"Cateran","english":"Cateran","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"343":{"name":"Cateran veterano","english":"Veteran Cateran","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"344":{"name":"Cateran de élite","english":"Elite Cateran","tags":["infantry","infantry_light","light_melee_infantry","melee","melee_infantry"],"area":false},"345":{"name":"Arquero de las tierras altas","english":"Highland Archer","tags":["archer","infantry","infantry_light","melee","ranged"],"area":false},"346":{"name":"Arquero de las tierras altas veterano","english":"Veteran Highland Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"347":{"name":"Arquero de las tierras altas de élite","english":"Elite Highland Archer","tags":["archer","infantry","infantry_light","ranged"],"area":false},"348":{"name":"Saqueador fronterizo","english":"Border Reiver","tags":["cavalry","gunpowder","light_gunpowder","ranged"],"area":false},"349":{"name":"Tacksman","english":"Tacksman","tags":["gunpowder","infantry","ranged"],"area":false},"350":{"name":"Res de las Tierras Altas","english":"Highland Cattle","tags":["worker"],"area":false},"351":{"name":"Knarr de pesca","english":"Fishing Knarr","tags":["naval_unit","worker"],"area":false},"352":{"name":"Emisario","english":"Emissary","tags":[],"area":false},"353":{"name":"Pagoda de hierro","english":"Iron Pagoda","tags":["cavalry","cavalry_armored","heavy","melee"],"area":true},"354":{"name":"Pagoda de hierro veterana","english":"Veteran Iron Pagoda","tags":["cavalry","cavalry_armored","heavy","melee"],"area":true},"355":{"name":"Pagoda de hierro de élite","english":"Elite Iron Pagoda","tags":["cavalry","cavalry_armored","heavy","melee"],"area":true},"356":{"name":"Miembro de la tribu Mohe veterano","english":"Veteran Mohe Tribesman","tags":["archer","cavalry","ranged"],"area":false},"357":{"name":"Miembro de la tribu Mohe de élite","english":"Elite Mohe Tribesman","tags":["archer","cavalry","ranged"],"area":false},"358":{"name":"Defensor de Meng'an Mouke","english":"Meng'an Mouke Defender","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"359":{"name":"Granadero a caballo","english":"Mounted Grenadier","tags":["cavalry","gunpowder","heavy","ranged"],"area":true},"360":{"name":"Cañonero","english":"Eruptor","tags":["archer","gunpowder","infantry","ranged"],"area":false},"361":{"name":"Aldeano a caballo","english":"Mounted Villager","tags":["worker"],"area":false},"362":{"name":"Espadachín zhanmadao","english":"Zhanma Swordsman","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"363":{"name":"Ballesta múltiple","english":"Bed Crossbow","tags":["crossbowman","siege"],"area":false},"364":{"name":"Ballesta múltiple veterana","english":"Veteran Bed Crossbow","tags":["crossbowman","siege"],"area":false},"365":{"name":"Ballesta múltiple de élite","english":"Elite Bed Crossbow","tags":["crossbowman","siege"],"area":false},"366":{"name":"Pescador tributario","english":"Tributary Fisherman","tags":["naval_unit","worker"],"area":false},"367":{"name":"Campesino tributario","english":"Tributary Peasant","tags":["worker"],"area":false},"368":{"name":"Dromón","english":"Dromon","tags":["naval_unit"],"area":false},"369":{"name":"Barco de guerra","english":"Warship","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"370":{"name":"Barco de combate","english":"Attack Ship","tags":["massive","naval_unit","ranged"],"area":false},"371":{"name":"Explorador del hipódromo","english":"Hippodrome Scout","tags":["cavalry","melee","scout"],"area":false},"372":{"name":"Jinete del hipódromo","english":"Hippodrome Horseman","tags":["cavalry","cavalry_light","melee"],"area":false},"373":{"name":"Riddari del hipódromo","english":"Hippodrome Riddari","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"374":{"name":"Rey","english":"King","tags":["cavalry","cavalry_armored","heavy","melee"],"area":false},"375":{"name":"Coca de guerra","english":"War Cog","tags":["naval_unit"],"area":false},"376":{"name":"Juana de Arco: campesina","english":"Jeanne d'Arc - Peasant","tags":["worker"],"area":false},"377":{"name":"Juana de Arco: cazadora","english":"Jeanne d'Arc - Hunter","tags":["archer","infantry","infantry_light","ranged"],"area":false},"378":{"name":"Juana de Arco: Mujer de armas","english":"Jeanne d'Arc - Woman-at-Arms","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"379":{"name":"Juana de Arco: arquera a caballo","english":"Jeanne d'Arc - Mounted Archer","tags":["archer","cavalry","cavalry_armored","heavy","melee","ranged"],"area":false},"380":{"name":"Juana de Arco: tiradora","english":"Jeanne d'Arc - Markswoman","tags":["cavalry","cavalry_armored","gunpowder","heavy","melee","ranged"],"area":false},"381":{"name":"Juana de Arco: cañón explosivo","english":"Jeanne d'Arc - Blast Cannon","tags":["cavalry","cavalry_armored","gunpowder","heavy","melee"],"area":false},"382":{"name":"Señor de los Lancaster","english":"Lord of Lancaster","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"383":{"name":"Hobelar veterano","english":"Veteran Hobelar","tags":["cavalry","cavalry_light","melee"],"area":false},"384":{"name":"Hobelar de élite","english":"Elite Hobelar","tags":["cavalry","cavalry_light","melee"],"area":false},"385":{"name":"Yeoman veterano","english":"Veteran Yeoman","tags":["archer","infantry","infantry_light","ranged"],"area":false},"386":{"name":"Yeoman de élite","english":"Elite Yeoman","tags":["archer","infantry","infantry_light","ranged"],"area":false},"387":{"name":"Demilancero","english":"Demilancer","tags":["cavalry","melee"],"area":false},"388":{"name":"Demilancero veterano","english":"Veteran Demilancer","tags":["cavalry","melee"],"area":false},"389":{"name":"Demilancero de élite","english":"Elite Demilancer","tags":["cavalry","melee"],"area":false},"390":{"name":"Caravana del tesoro (terrestre)","english":"Treasure Caravan","tags":["naval_unit","worker"],"area":false},"391":{"name":"Caravana del tesoro (naval)","english":"Treasure Caravan","tags":["naval_unit","worker"],"area":false},"392":{"name":"Bombarda desplegada","english":"Deployed Bombard","tags":["gunpowder","siege"],"area":true},"393":{"name":"Cañón de mano ashigaru desplegado","english":"Deployed Handcannon Ashigaru","tags":["gunpowder","infantry","ranged"],"area":false},"394":{"name":"Ozutsu desplegado","english":"Deployed Ozutsu","tags":["gunpowder","heavy","infantry","ranged"],"area":true},"395":{"name":"Ribadoquín desplegado","english":"Deployed Ribauldequin","tags":["gunpowder","siege"],"area":true},"396":{"name":"Monje ikko-ikki","english":"Ikko-ikki Monk","tags":["infantry","melee","melee_infantry"],"area":false},"397":{"name":"Yatai","english":"Yatai","tags":[],"area":false},"398":{"name":"Comerciante de alimentos yatai (terrestre)","english":"Yatai Food Trader","tags":["naval_unit"],"area":false},"399":{"name":"Comerciante de alimentos yatai (naval)","english":"Yatai Food Trader","tags":["naval_unit"],"area":false},"400":{"name":"Canoa de guerra","english":"War Canoe","tags":["naval_unit"],"area":false},"401":{"name":"Canoa de caza","english":"Hunting Canoe","tags":["archer_ship","naval_unit","ranged"],"area":false},"402":{"name":"Ganado","english":"Cattle","tags":[],"area":false},"403":{"name":"Tributo de los rus (Castillos)","english":"Rus Tribute","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"404":{"name":"Tributo de los rus (Imperial)","english":"Rus Tribute","tags":["heavy","infantry","melee","melee_infantry"],"area":false},"405":{"name":"Gran galera","english":"Grand Galley","tags":["gunpowder","massive","naval_unit","ranged"],"area":false},"406":{"name":"Galera Lodya","english":"Lodya Galley","tags":["archer_ship","naval_unit","ranged"],"area":false},"407":{"name":"Artillero manual de la milicia","english":"Militia Handcannoneer","tags":["gunpowder","infantry","ranged"],"area":false},"408":{"name":"Elefante con balista de élite","english":"Elite Ballista Elephant","tags":["cavalry","heavy","melee","siege","war_elephant"],"area":false},"409":{"name":"Elefante curandero","english":"Healer Elephant","tags":["cavalry","heavy","melee","war_elephant"],"area":true},"410":{"name":"Elefante curandero de élite","english":"Elite Healer Elephant","tags":["cavalry","heavy","melee","war_elephant"],"area":true},"411":{"name":"Elefante de asalto","english":"Raider Elephant","tags":["cavalry","melee","war_elephant"],"area":false},"412":{"name":"Elefante de asalto veterano","english":"Veteran Raider Elephant","tags":["cavalry","melee","war_elephant"],"area":false},"413":{"name":"Elefante de asalto de élite","english":"Elite Raider Elephant","tags":["cavalry","melee","war_elephant"],"area":false},"414":{"name":"Elefante trabajador","english":"Worker Elephant","tags":["heavy","worker_elephant"],"area":false},"415":{"name":"Guerrero emir","english":"Amir Warrior","tags":["heavy","infantry","melee","melee_infantry"],"area":false}};
+  const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const blank = value => value == null || String(value).trim() === '' || /^x$/i.test(String(value).trim());
+  function number(value) {
+    if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+    if (typeof value !== 'string' || !/^\s*-?\d+(?:[.,]\d+)?\s*$/.test(value)) return null;
+    const result = Number(value.trim().replace(',', '.'));
+    return Number.isFinite(result) ? result : null;
+  }
+  const unique = values => [...new Set(values)];
+  const targetMap = {
+    'caballeria':['cavalry'], 'a distancia':['ranged'], 'unidades a distancia':['ranged'],
+    'pesada':['heavy'], 'infanteria':['infantry'], 'infanteria ligera':['infantry_light'],
+    'infanteria cuerpo a cuerpo':['melee_infantry'],
+    'infanteria cuerpo a cuerpo ligera':['light_melee_infantry'],
+    'infanteria ligera de polvora':['light_gunpowder'], 'unidades ligeras de polvora':['light_gunpowder'],
+    'polvora ligera':['light_gunpowder'], 'polvora':['gunpowder'],
+    'caballeria a distancia':['cavalry','ranged'], 'cuerpo a cuerpo':['melee'],
+    'asedio':['siege'], 'elefantes':['war_elephant'], 'elefantes de guerra':['war_elephant'],
+    'elefante trabajador':['worker_elephant'], 'explorador':['scout'], 'scout':['scout'],
+    'trabajador':['worker'], 'ballestero':['crossbowman'],
+    'edificio':['building'], 'edificios':['building'], 'muralla':['wall'],
+    'navio':['naval_unit'], 'unidades navales':['naval_unit'],
+    'barco arquero':['archer_ship'], 'archer ship':['archer_ship'],
+    'barco flamigero':['naval_fireship'], 'naval fireship':['naval_fireship'],
+    'masivo':['massive'], 'animal huntable':['huntable'], 'animal de caza':['huntable']
+  };
+  function tagsFor(unit, meta) {
+    if (meta) return unique(meta.tags);
+    // Future workbook rows get conservative tags only from explicit class wording.
+    const type = normalize(unit.values?.['51']);
+    const attack = normalize(unit.values?.['66']);
+    const name = normalize(unit.values?.['2'] || unit.name);
+    const tags=[];
+    if (/infanteria/.test(type)) tags.push('infantry');
+    if (/caballeria|camell/.test(type)) tags.push('cavalry');
+    if (/pesad/.test(type)) tags.push('heavy');
+    if (/liger/.test(type) && tags.includes('infantry')) tags.push('infantry_light');
+    if (/cuerpo a cuerpo/.test(type + ' ' + attack)) tags.push('melee');
+    if (/a distancia/.test(type + ' ' + attack)) tags.push('ranged');
+    if (tags.includes('infantry') && tags.includes('melee')) tags.push('melee_infantry');
+    if (tags.includes('melee_infantry') && tags.includes('infantry_light')) tags.push('light_melee_infantry');
+    if (/polvora/.test(type)) tags.push('gunpowder');
+    if (/polvora/.test(type) && /liger/.test(type)) tags.push('light_gunpowder');
+    if (/asedio/.test(type)) tags.push('siege');
+    if (/trabajador|aldeano/.test(type)) tags.push('worker');
+    if (/explorador|scout/.test(name)) tags.push('scout');
+    if (/ballest|crossbow|arbaletrier/.test(name)) tags.push('crossbowman');
+    return unique(tags);
+  }
+  function build(unit) {
+    const values=unit?.values || {};
+    const name=String(unit?.name || values['1'] || values['2'] || 'Unidad sin nombre');
+    const rawMeta=verified[String(unit?.id)];
+    const meta=rawMeta && normalize(rawMeta.name)===normalize(name) && normalize(rawMeta.english)===normalize(values['2']) ? rawMeta : null;
+    const reasons=[]; const warnings=[];
+    const profile={id:Number(unit?.id),name,domain:'land',supported:false,reasons,warnings,hp:number(values['60']),speed:number(values['65']),tags:tagsFor(unit,meta),armor:{},attacks:[],cost:{},sourceRow:unit?.sourceRow ?? Number(unit?.id)};
+    const type=normalize(values['51']);
+    if (profile.tags.includes('naval_unit') || /barco|navio|buque|naval/.test(type)) {
+      profile.domain='naval'; reasons.push('El combate naval no está modelado en esta versión.');
+    }
+    if (profile.tags.includes('siege') || /asedio/.test(type) || number(values['95'])>0) reasons.push('La maquinaria de asedio y sus proyectiles especiales no están modelados.');
+    if (meta?.area) reasons.push('Tiene ataques de área o de penetración que el modelo de un solo objetivo no reproduce.');
+    if (/dano (?:de|en) area|dano de salpicadura|proyectiles? (?:que )?(?:atraviesan|perforan)/.test(normalize(values['3']))) reasons.push('La descripción indica daño de área o penetración no modelado.');
+    if (/granadero|lansquenete|lands?kn[e]?cht|ozutsu|pagoda de hierro|fire lancer|lancero incendiario/.test(normalize(name+' '+values['2']))) reasons.push('Su daño de área o explosivo requiere un modelo específico.');
+    if (/^juana de arco:|^batu|^batu kan|^rey$|^senor de los lancaster/.test(normalize(name))) reasons.push('Las habilidades de esta unidad especial no están modeladas.');
+    if (!(profile.hp>0)) reasons.push('Faltan puntos de vida válidos en el Excel.');
+    if (!(profile.speed>0)) reasons.push('Falta una velocidad de movimiento única y válida en el Excel.');
+    for (const [kind,col] of [['melee',61],['ranged',62],['fire',63],['siege',64]]) {
+      const value=number(values[col]);
+      const percent=/%/.test(String(unit.display?.[col] ?? ''));
+      const unused = kind==='fire' || kind==='siege';
+      if (value==null || value<0) {
+        profile.armor[kind]={flat:0,resistance:0};
+        if (!unused) reasons.push(`Falta una armadura ${kind==='melee'?'cuerpo a cuerpo':'a distancia'} numérica en el Excel.`);
+      } else if (percent) {
+        if (value>1) reasons.push('Una resistencia porcentual no tiene un valor válido entre 0 y 1.');
+        profile.armor[kind]={flat:0,resistance:value};
+      } else {
+        if (!Number.isInteger(value)) reasons.push('Armadura fraccionaria sin formato porcentual: necesita revisión.');
+        profile.armor[kind]={flat:value,resistance:0};
+      }
+    }
+    let activeChannels=0;
+    const attackDefs=[{id:'melee',kind:'melee',damage:67,weapon:68,range:75,interval:76,bonuses:[[69,70],[71,72],[73,74]]},
+      {id:'secondary-melee',kind:'melee',damage:77,weapon:78,range:83,interval:84,bonuses:[[79,80],[81,82]]},
+      {id:'ranged',kind:'ranged',damage:85,weapon:86,range:93,interval:94,bonuses:[[87,88],[89,90],[91,92]]}];
+    for(const def of attackDefs) {
+      const raw=values[def.damage];
+      if(blank(raw) || number(raw)===0) continue;
+      if(def.id==='secondary-melee' && /muro de lanzas/.test(normalize(values[def.weapon]))) {
+        warnings.push('No incluye el muro de lanzas ni el bloqueo de cargas.');
+        continue;
+      }
+      const damage=number(raw),interval=number(values[def.interval]),range=number(values[def.range]);
+      if (!(damage>0) || !(interval>0) || !(range>=0)) {
+        reasons.push(`El ataque ${def.kind==='melee'?'cuerpo a cuerpo':'a distancia'} tiene daño, alcance o intervalo incompleto/ambiguo en el Excel.`);
+        continue;
+      }
+      const attack={id:def.id,kind:def.kind,damage,interval,range,burst:1,bonuses:[],label:String(values[def.weapon] || (def.kind==='melee'?'Ataque cuerpo a cuerpo':'Ataque a distancia'))};
+      if(def.kind==='ranged') {
+        const burst=values['117'];
+        if(!blank(burst)) {
+          const count=number(burst);
+          if(!Number.isInteger(count) || count<1 || count>32) reasons.push('La ráfaga no indica entre 1 y 32 impactos enteros.');
+          else attack.burst=count;
+        }
+      }
+      const seenTargets=new Set();
+      for(const [damageCol,targetCol] of def.bonuses) {
+        const rawBonus=values[damageCol],rawLabel=values[targetCol],bonus=number(rawBonus),label=normalize(rawLabel);
+        if((blank(rawBonus)||bonus===0) && blank(rawLabel)) continue;
+        if(bonus===0) continue;
+        if(!(bonus>0) || !label || !targetMap[label]) {
+          reasons.push('Una bonificación de daño tiene importe o tipo de objetivo sin definir.');continue;
+        }
+        const targetTags=targetMap[label]; const key=targetTags.join('|');
+        if(seenTargets.has(key)) { reasons.push('Hay bonificaciones repetidas para el mismo objetivo: necesita revisión.'); continue; }
+        seenTargets.add(key);
+        attack.bonuses.push({damage:bonus,targetTags:[...targetTags],label:String(rawLabel)});
+      }
+      profile.attacks.push(attack);activeChannels++;
+    }
+    if(activeChannels>1) reasons.push('Combina varias armas o modos con distintos alcances; no está modelado en esta versión.');
+    if(!profile.attacks.length) reasons.push('No hay un ataque directo completo para simular.');
+    if(number(values['107'])>0) warnings.push('No incluye el ataque de carga inicial.');
+    if(/samurai/.test(normalize(name))) warnings.push('No incluye el bloqueo de ataques del samurái.');
+    if(/curandero|religios|monje/.test(type)) reasons.push('La curación y los efectos religiosos no están modelados.');
+    const resources=[['food',52],['wood',53],['gold',54],['stone',55],['olive',56],['silver',57]];
+    profile.costKnown=true;
+    for(const [key,col] of resources) {
+      const value=number(values[col]);
+      if(blank(values[col])) profile.cost[key]=0;
+      else if(value!=null && value>=0) profile.cost[key]=value;
+      else {profile.cost[key]=0;profile.costKnown=false;}
+    }
+    if(resources.every(([,col])=>blank(values[col]))) profile.costKnown=false;
+    if(!profile.costKnown) warnings.push('Coste incompleto: el total económico es parcial.');
+    if(!meta) warnings.push('Clasificación deducida de los tipos explícitos del Excel.');
+    profile.reasons=unique(reasons);profile.warnings=unique(warnings);
+    profile.supported=profile.reasons.length===0;
+    return profile;
+  }
+  const buildAll=units=>(Array.isArray(units)?units:[]).map(build);
+  return {version:'1.0',build,fromUnit:build,buildAll,number,normalize};
+});
+
+</script>
+<script id="battle-engine-script">
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.AoE4BattleEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const EPS = 1e-8;
+  const MAX_UNITS = 300;
+  const KINDS = new Set(['melee', 'ranged', 'siege', 'fire']);
+  const LIMITATIONS = Object.freeze([
+    'Formaciones y desplazamiento aproximados en terreno abierto, sin colisiones ni obstáculos.',
+    'Sólo ataques básicos sostenidos: sin cargas, bloqueo de lanzas, habilidades, curación ni daño de área.',
+    'Sin tiempo de vuelo de proyectiles, errores de precisión, retirada ni microgestión.'
+  ]);
+  const round = (n, decimals = 4) => Number(n.toFixed(decimals));
+  const finite = value => typeof value === 'number' && Number.isFinite(value);
+  function fail(message) { throw new Error(message); }
+  function requireNumber(value, min, label, inclusive = true) {
+    if (!finite(value) || (inclusive ? value < min : value <= min)) fail(`${label}: valor numérico inválido.`);
+    return value;
+  }
+  function armorFor(profile, kind) {
+    const armor = profile?.armor?.[kind];
+    if (!armor || !finite(armor.flat) || armor.flat < 0 || !finite(armor.resistance) || armor.resistance < 0 || armor.resistance > 1) {
+      fail(`Falta una armadura válida de tipo ${kind} para ${profile?.name || 'la unidad'}.`);
+    }
+    return armor;
+  }
+  function bonusMatches(bonus, target) {
+    const tags = new Set(target.tags || []);
+    const all = Array.isArray(bonus.targetTags) ? bonus.targetTags : [];
+    const any = Array.isArray(bonus.targetAnyTags) ? bonus.targetAnyTags : [];
+    if (!all.length && !any.length) return false;
+    return all.every(tag => tags.has(tag)) && (!any.length || any.some(tag => tags.has(tag)));
+  }
+  // Damage returned is PER IMPACT. Flat armour/minimum precede resistance;
+  // burst projectiles therefore each pay armour independently.
+  function damageAgainst(attackerProfile, attack, targetProfile) {
+    if (!attack || !KINDS.has(attack.kind)) fail('Tipo de ataque no válido.');
+    requireNumber(attack.damage, 0, 'Daño del ataque');
+    if (attack.damage === 0) return 0;
+    const armor = armorFor(targetProfile, attack.kind);
+    let damage = attack.damage;
+    for (const bonus of attack.bonuses || []) {
+      requireNumber(bonus.damage, 0, 'Daño adicional');
+      if (bonusMatches(bonus, targetProfile)) damage += bonus.damage;
+    }
+    return Math.max(1, damage - armor.flat) * (1 - armor.resistance);
+  }
+  function validateProfile(profile) {
+    if (!profile || typeof profile !== 'object') fail('Falta el perfil de combate de una unidad.');
+    const name = profile.name || String(profile.id || 'unidad');
+    if (profile.supported === false) fail(`${name}: ${(profile.reasons || []).join(' ') || 'unidad no compatible con este modelo.'}`);
+    requireNumber(profile.hp, 0, `Puntos de vida de ${name}`, false);
+    requireNumber(profile.speed, 0, `Velocidad de ${name}`);
+    if (!Array.isArray(profile.tags) || profile.tags.some(tag => typeof tag !== 'string')) fail(`${name}: clasificación de unidad no válida.`);
+    if (!Array.isArray(profile.attacks) || !profile.attacks.length) fail(`${name}: no dispone de ataques compatibles.`);
+    for (const kind of KINDS) armorFor(profile, kind);
+    for (const attack of profile.attacks) {
+      if (!KINDS.has(attack.kind)) fail(`${name}: tipo de ataque no válido.`);
+      requireNumber(attack.damage, 0, `Daño de ${name}`, false);
+      requireNumber(attack.interval, 0, `Intervalo de ataque de ${name}`, false);
+      if (attack.interval < .01) fail(`${name}: intervalo de ataque demasiado pequeño para este modelo.`);
+      requireNumber(attack.range, 0, `Alcance de ${name}`);
+      if (attack.burst !== undefined && (!Number.isInteger(attack.burst) || attack.burst < 1 || attack.burst > 32)) fail(`${name}: número de impactos no válido.`);
+      if (attack.bonuses !== undefined && !Array.isArray(attack.bonuses)) fail(`${name}: lista de bonificaciones no válida.`);
+      for (const bonus of attack.bonuses || []) {
+        requireNumber(bonus.damage, 0, `Bonificación de ${name}`);
+        for (const field of ['targetTags', 'targetAnyTags']) {
+          if (bonus[field] !== undefined && (!Array.isArray(bonus[field]) || bonus[field].some(tag => typeof tag !== 'string'))) fail(`${name}: objetivo de bonificación no válido.`);
+        }
+      }
+    }
+  }
+  function validateOptions(raw) {
+    const o = raw || {};
+    const options = {
+      maxTime: o.maxTime === undefined ? (o.maxSeconds === undefined ? 600 : o.maxSeconds) : o.maxTime,
+      timeStep: o.timeStep === undefined ? .1 : o.timeStep,
+      initialDistance: o.initialDistance === undefined ? (o.distance === undefined ? 10 : o.distance) : o.initialDistance,
+      frontage: o.frontage === undefined ? 12 : o.frontage,
+      spacing: o.spacing === undefined ? .9 : o.spacing,
+      movement: o.movement !== false,
+      idleLimit: o.idleLimit === undefined ? 30 : o.idleLimit
+    };
+    requireNumber(options.maxTime, 0, 'Duración máxima', false);
+    if (options.maxTime > 600) fail('La duración máxima admitida es de 600 segundos.');
+    if (!finite(options.timeStep) || options.timeStep < .02 || options.timeStep > .25) fail('El paso de simulación debe estar entre 0,02 y 0,25 segundos.');
+    requireNumber(options.initialDistance, 0, 'Distancia inicial');
+    if (options.initialDistance > 100) fail('La distancia inicial máxima es de 100 casillas.');
+    if (!Number.isInteger(options.frontage) || options.frontage < 1 || options.frontage > 30) fail('El frente de formación debe tener entre 1 y 30 unidades.');
+    requireNumber(options.spacing, 0, 'Separación entre unidades', false);
+    if (options.spacing > 5) fail('La separación máxima es de 5 casillas.');
+    requireNumber(options.idleLimit, 0, 'Plazo sin actividad', false);
+    return options;
+  }
+  function makeArmy(entries, side, options) {
+    if (!Array.isArray(entries) || !entries.length) fail(`El ejército ${side} debe contener al menos un grupo de unidades.`);
+    if (entries.length > 30) fail(`El ejército ${side} admite como máximo 30 grupos.`);
+    function stable(value) {
+      if (Array.isArray(value)) return '[' + value.map(stable).join(',') + ']';
+      if (value && typeof value === 'object') return '{' + Object.keys(value).sort().map(key => JSON.stringify(key) + ':' + stable(value[key])).join(',') + '}';
+      return JSON.stringify(value);
+    }
+    const groups = [], byId = new Map();
+    entries.forEach((entry, sourceIndex) => {
+      if (!entry || !Number.isInteger(entry.count) || entry.count < 1) fail(`Ejército ${side}, grupo ${sourceIndex + 1}: la cantidad debe ser un entero positivo.`);
+      validateProfile(entry.profile);
+      const unitId = entry.unitId === undefined ? entry.profile.id : entry.unitId;
+      if ((typeof unitId !== 'number' && typeof unitId !== 'string') || String(unitId).trim() === '' || (typeof unitId === 'number' && !Number.isFinite(unitId))) fail(`Ejército ${side}, grupo ${sourceIndex + 1}: falta el identificador de unidad.`);
+      const previous = byId.get(String(unitId));
+      if (previous) {
+        if (previous.profile !== entry.profile && stable(previous.profile) !== stable(entry.profile)) fail(`Ejército ${side}: el mismo identificador ${unitId} tiene perfiles distintos.`);
+        previous.initial += entry.count; previous.sourceGroupIndices.push(sourceIndex);
+      } else {
+        const group = { unitId, initial: entry.count, profile: entry.profile, groupIndex: groups.length, sourceGroupIndices: [sourceIndex] };
+        groups.push(group); byId.set(String(unitId), group);
+      }
+    });
+    const total = groups.reduce((sum, group) => sum + group.initial, 0);
+    if (total > MAX_UNITS) fail(`El ejército ${side} supera el límite de ${MAX_UNITS} unidades.`);
+    const rangedWeapons = profile => profile.attacks.filter(attack => attack.kind === 'ranged' || attack.kind === 'siege');
+    const preferredRange = profile => {
+      const ranged = rangedWeapons(profile);
+      // Melee crews must close enough to use ALL their sustained weapons.
+      // Ranged units instead keep their longest firing distance.
+      return ranged.length ? Math.max(...ranged.map(attack => attack.range)) : Math.min(...profile.attacks.map(attack => attack.range));
+    };
+    const ordered = groups.slice().sort((a, b) => {
+      const role = group => rangedWeapons(group.profile).length ? 1 : 0;
+      return role(a) - role(b) || String(a.unitId).localeCompare(String(b.unitId), 'en', { numeric: true }) || a.groupIndex - b.groupIndex;
+    });
+    const units = [];
+    for (const group of ordered) for (let i = 0; i < group.initial; i++) {
+      units.push({ index: units.length, groupIndex: group.groupIndex, profile: group.profile, hp: group.profile.hp,
+        role: rangedWeapons(group.profile).length ? 1 : 0,
+        range: preferredRange(group.profile), target: -1, x: 0, y: 0,
+        weapons: group.profile.attacks.map(attack => ({ attack, readyAt: 0, inRange: false })) });
+    }
+    let rowOffset = 0;
+    for (const role of [0, 1]) {
+      const members = units.filter(unit => unit.role === role);
+      members.forEach((unit, index) => {
+        const row = Math.floor(index / options.frontage);
+        const rowCount = Math.min(options.frontage, members.length - row * options.frontage);
+        unit.x = (side === 'A' ? -1 : 1) * (options.initialDistance / 2 + (rowOffset + row) * options.spacing);
+        unit.y = (index % options.frontage - (rowCount - 1) / 2) * options.spacing;
+      });
+      rowOffset += Math.ceil(members.length / options.frontage);
+    }
+    return { side, groups, units, initial: total, damage: 0, impacts: 0 };
+  }
+  function alive(unit) { return unit.hp > EPS; }
+  function targetFor(unit, opponents) {
+    if (unit.target >= 0 && alive(opponents[unit.target])) return opponents[unit.target];
+    let nearest = null, best = Infinity;
+    for (const enemy of opponents) if (alive(enemy)) {
+      const squared = (enemy.x - unit.x) ** 2 + (enemy.y - unit.y) ** 2;
+      if (squared < best - EPS) { best = squared; nearest = enemy; }
+    }
+    unit.target = nearest ? nearest.index : -1;
+    return nearest;
+  }
+  function createSimulation(input) {
+    if (!input || typeof input !== 'object') fail('Faltan los ejércitos para simular.');
+    const options = validateOptions(input.options);
+    const armyA = makeArmy(input.armyA, 'A', options), armyB = makeArmy(input.armyB, 'B', options);
+    const domains = new Set([...armyA.groups, ...armyB.groups].map(group => group.profile.domain).filter(Boolean));
+    if (domains.size > 1) fail('Los dos ejércitos deben pertenecer al mismo medio de combate.');
+    let time = 0, done = false, outcome = null, lastActivity = 0, nextSample = 1;
+    const timeline = [];
+    function snapshot() {
+      return { time: round(time), a: armyA.units.filter(alive).length, b: armyB.units.filter(alive).length,
+        hpA: round(armyA.units.reduce((n, u) => n + Math.max(0, u.hp), 0)), hpB: round(armyB.units.reduce((n, u) => n + Math.max(0, u.hp), 0)) };
+    }
+    function record() {
+      const value = snapshot(), previous = timeline[timeline.length - 1];
+      if (previous && Math.abs(previous.time - value.time) < EPS) timeline[timeline.length - 1] = value;
+      else timeline.push(value);
+    }
+    record();
+    function survivors(army) {
+      return army.groups.map(group => {
+        const units = army.units.filter(unit => unit.groupIndex === group.groupIndex && alive(unit));
+        return { unitId: group.unitId, groupIndex: group.groupIndex, sourceGroupIndices: group.sourceGroupIndices.slice(), name: group.profile.name,
+          initial: group.initial, survived: units.length, lost: group.initial - units.length,
+          hpRemaining: round(units.reduce((sum, u) => sum + u.hp, 0)) };
+      });
+    }
+    function finish(winner, reason) {
+      record(); done = true;
+      const reasonText = {
+        elimination: `El ejército ${winner} elimina a todas las unidades del rival.`,
+        mutual_elimination: 'Ambos ejércitos quedan eliminados en la misma ronda de ataques.',
+        time_limit: 'Se alcanza el límite de tiempo y ambos ejércitos conservan unidades.',
+        no_contact: 'Los ejércitos no pueden entrar en contacto en las condiciones elegidas.',
+        no_damage: 'No se produce daño ni desplazamiento durante el plazo de inactividad.',
+        cancelled: 'Simulación cancelada antes de obtener un resultado.'
+      }[reason];
+      const warnings = [...new Set([...armyA.groups, ...armyB.groups].flatMap(group => group.profile.warnings || []))];
+      if (winner === 'unresolved') warnings.push(reasonText);
+      outcome = { winner, reason, reasonText, duration: round(time), survivorsA: survivors(armyA), survivorsB: survivors(armyB),
+        initialA: armyA.initial, initialB: armyB.initial, timeline: timeline.slice(), warnings,
+        limitations: LIMITATIONS.slice(), resolutionSeconds: options.timeStep,
+        damageA: round(armyA.damage), damageB: round(armyB.damage), impactsA: armyA.impacts, impactsB: armyB.impacts,
+        cancelled: reason === 'cancelled' };
+    }
+    function tick() {
+      if (done) return;
+      const pendingA = new Float64Array(armyA.units.length), pendingB = new Float64Array(armyB.units.length);
+      function attackPhase(army, enemy, pending) {
+        for (const unit of army.units) if (alive(unit)) {
+          const target = targetFor(unit, enemy.units);
+          if (!target) continue;
+          const distance = Math.hypot(target.x - unit.x, target.y - unit.y);
+          for (const weapon of unit.weapons) {
+            const attack = weapon.attack;
+            if (distance > attack.range + EPS) { weapon.inRange = false; continue; }
+            // A weapon cannot bank unused attacks while approaching a target.
+            if (!weapon.inRange && weapon.readyAt < time) weapon.readyAt = time;
+            weapon.inRange = true;
+            if (weapon.readyAt > time + EPS) continue;
+            const volleys = Math.floor((time + EPS - weapon.readyAt) / attack.interval) + 1;
+            const impacts = volleys * (attack.burst || 1);
+            const damage = damageAgainst(unit.profile, attack, target.profile) * impacts;
+            pending[target.index] += damage;
+            army.impacts += impacts;
+            weapon.readyAt += volleys * attack.interval;
+          }
+        }
+      }
+      // Both attack phases read the same live-unit state. Casualties are applied
+      // only after BOTH sides have committed their attacks for this time step.
+      attackPhase(armyA, armyB, pendingB); attackPhase(armyB, armyA, pendingA);
+      function applyDamage(army, pending, enemy) {
+        for (const unit of army.units) if (alive(unit) && pending[unit.index] > 0) {
+          const damage = Math.min(unit.hp, pending[unit.index]);
+          unit.hp = Math.max(0, unit.hp - pending[unit.index]);
+          enemy.damage += damage;
+          if (damage > EPS) lastActivity = time;
+        }
+      }
+      applyDamage(armyA, pendingA, armyB); applyDamage(armyB, pendingB, armyA);
+      const a = armyA.units.some(alive), b = armyB.units.some(alive);
+      if (!a || !b) { finish(a ? 'A' : b ? 'B' : 'draw', a || b ? 'elimination' : 'mutual_elimination'); return; }
+      if (time >= options.maxTime - EPS) { finish('unresolved', 'time_limit'); return; }
+      if (time >= nextSample - EPS) { record(); nextSample = Math.floor(time) + 1; }
+      const dt = Math.min(options.timeStep, options.maxTime - time);
+      const moves = [];
+      if (options.movement) {
+        for (const [army, enemy] of [[armyA, armyB], [armyB, armyA]]) for (const unit of army.units) if (alive(unit)) {
+          const target = targetFor(unit, enemy.units);
+          if (!target) continue;
+          const dx = target.x - unit.x, dy = target.y - unit.y, distance = Math.hypot(dx, dy);
+          const distanceToMove = Math.min(unit.profile.speed * dt, Math.max(0, distance - unit.range));
+          if (distanceToMove > EPS && distance > EPS) moves.push({ unit, x: unit.x + dx / distance * distanceToMove, y: unit.y + dy / distance * distanceToMove });
+        }
+      }
+      // Movement also resolves simultaneously, without granting side A a head start.
+      for (const move of moves) { move.unit.x = move.x; move.unit.y = move.y; }
+      if (moves.length) lastActivity = time;
+      time = Math.min(options.maxTime, time + dt);
+      if (time - lastActivity >= options.idleLimit - EPS) finish('unresolved', armyA.impacts + armyB.impacts ? 'no_damage' : 'no_contact');
+    }
+    return {
+      get done() { return done; },
+      step(frames = 1) {
+        if (!Number.isInteger(frames) || frames < 1 || frames > 10000) fail('Número de pasos inválido.');
+        for (let i = 0; i < frames && !done; i++) tick();
+        return snapshot();
+      },
+      progress: snapshot,
+      cancel() { if (!done) finish('unresolved', 'cancelled'); },
+      result() { if (!done) fail('La simulación todavía está en curso.'); return outcome; }
+    };
+  }
+  function simulate(input) {
+    const run = createSimulation(input);
+    while (!run.done) run.step(250);
+    return run.result();
+  }
+  async function simulateAsync(input, hooks = {}) {
+    const run = createSimulation(input);
+    while (!run.done) {
+      if (hooks.signal?.aborted || hooks.shouldCancel?.()) { run.cancel(); break; }
+      const progress = run.step(60);
+      if (hooks.onProgress) hooks.onProgress(progress);
+      if (!run.done) await new Promise(resolve => setTimeout(resolve, 0));
+    }
+    return run.result();
+  }
+  return Object.freeze({ simulate, simulateAsync, createSimulation, damageAgainst,
+    maxUnitsPerArmy: MAX_UNITS, limitations: LIMITATIONS, version: '1.0.0' });
+});
+
+</script>
+<script id="battle-ui-script">
+(() => {
+  'use strict';
+  const panel = document.getElementById('panel-battle');
+  if (!panel) return;
+  const data = window.AOE4_COMPARATOR;
+  const profilesAPI = window.AoE4BattleProfiles;
+  const engine = window.AoE4BattleEngine;
+  const feedback = document.getElementById('battle-status');
+  const resultSection = document.getElementById('battle-result');
+  const runButton = document.getElementById('battle-run');
+  const cancelButton = document.getElementById('battle-cancel');
+  const MAX_TOTAL = 300;
+  const MAX_GROUPS = 12;
+  const MAX_GROUP_QUANTITY = 300;
+  let nextGroup = 1;
+  let version = 0;
+  let busy = false;
+  let activeJob = null;
+  const armies = { A: [], B: [] };
+  const unitMap = new Map((data?.units || []).map(unit => [Number(unit.id), unit]));
+  const profileMap = new Map();
+  const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
+  const cleanMessage = value => typeof value === 'string' ? value : String(value?.message || value?.reason || 'No se dispone de todos los datos necesarios.');
+  const isPositiveInteger = value => /^\d+$/.test(String(value)) && Number(value) >= 1 && Number(value) <= MAX_GROUP_QUANTITY;
+  const fmt = value => Number(value || 0).toLocaleString('es-ES', { maximumFractionDigits: 1 });
+  const sideName = side => `Ejército ${side}`;
+  const element = (tag, className = '', text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const showFeedback = (message, error = false) => {
+    feedback.textContent = message;
+    feedback.classList.toggle('is-error', error);
+    feedback.hidden = !message;
+  };
+  if (!data || !profilesAPI?.build || !engine?.simulate) {
+    showFeedback('El simulador no se ha podido cargar. Recarga la página para volver a intentarlo.', true);
+    runButton.disabled = true;
+    return;
+  }
+  for (const unit of data.units) {
+    try { profileMap.set(Number(unit.id), profilesAPI.build(unit)); }
+    catch { profileMap.set(Number(unit.id), { id: Number(unit.id), supported: false, reasons: ['No se dispone de todos los datos necesarios.'] }); }
+  }
+  const supportedUnits = data.units.filter(unit => profileMap.get(Number(unit.id))?.supported);
+  document.getElementById('battle-coverage').textContent = `${supportedUnits.length} de las ${data.units.length} variantes de la base de datos se pueden simular con este modelo.`;
+
+  function invalidate() {
+    version++;
+    resultSection.hidden = true;
+    if (activeJob) activeJob.cancel();
+    setBusy(false);
+    showFeedback('');
+  }
+  function setBusy(value) {
+    busy = value;
+    runButton.disabled = value;
+    runButton.textContent = value ? 'Calculando…' : 'Simular batalla';
+    cancelButton.hidden = !value;
+  }
+  function portrait(unit, className = 'battle-unit-image') {
+    if (unit?.icon && typeof unit.icon === 'string') {
+      const image = element('img', className);
+      image.src = unit.icon;
+      image.alt = '';
+      image.draggable = false;
+      image.decoding = 'async';
+      return image;
+    }
+    return element('span', 'battle-unit-placeholder', unit ? unit.name.slice(0, 1) : '?');
+  }
+  function unitDescription(unit) {
+    const wrap = element('span', 'battle-unit-description');
+    wrap.append(element('span', 'battle-unit-name', unit?.name || 'Seleccionar unidad'));
+    if (unit) {
+      const age = Number(unit.values?.[14]);
+      const ageText = ['','I','II','III','IV'][age] || '';
+      wrap.append(element('span', 'battle-unit-type', [unit.values?.[51], ageText ? `Edad ${ageText}` : ''].filter(Boolean).join(' · ')));
+    } else wrap.append(element('span', 'battle-unit-type', 'Busca por nombre o tipo'));
+    return wrap;
+  }
+  function updateTotal(side) {
+    const items = armies[side];
+    const total = items.reduce((sum, group) => sum + (group.unitId != null && isPositiveInteger(group.count) ? Number(group.count) : 0), 0);
+    const invalidCount = items.some(group => !isPositiveInteger(group.count));
+    const totalNode = document.getElementById(`battle-total-${side.toLowerCase()}`);
+    totalNode.textContent = `${fmt(total)} / ${MAX_TOTAL} unidades`;
+    totalNode.classList.toggle('is-invalid', invalidCount || total > MAX_TOTAL);
+    const warning = document.getElementById(`battle-army-warning-${side.toLowerCase()}`);
+    warning.textContent = total > MAX_TOTAL ? `Reduce este ejército a ${MAX_TOTAL} unidades o menos.` : invalidCount ? `Cada cantidad debe ser un número entero entre 1 y ${MAX_GROUP_QUANTITY}.` : '';
+    warning.hidden = !warning.textContent;
+    document.getElementById(`battle-add-${side.toLowerCase()}`).disabled = items.length >= MAX_GROUPS;
+  }
+  function renderArmy(side) {
+    const container = document.getElementById(`battle-army-${side.toLowerCase()}`);
+    const children = [];
+    armies[side].forEach((group, index) => {
+      const unit = unitMap.get(group.unitId);
+      const row = element('div', 'battle-group');
+      row.dataset.group = String(group.key);
+      const choose = element('button', 'battle-unit-choice');
+      choose.type = 'button';
+      choose.setAttribute('aria-label', `${unit ? 'Cambiar ' + unit.name : 'Elegir unidad'} del ejército ${side}, grupo ${index + 1}`);
+      choose.append(portrait(unit), unitDescription(unit), element('span', 'battle-choice-indicator', '⌄'));
+      choose.addEventListener('click', () => openPicker(side, group.key, choose));
+      const quantity = element('label', 'battle-quantity');
+      quantity.append(element('span', '', 'Cantidad'));
+      const input = element('input');
+      input.type = 'number'; input.min = '1'; input.max = String(MAX_GROUP_QUANTITY); input.step = '1'; input.inputMode = 'numeric'; input.value = String(group.count);
+      input.setAttribute('aria-label', `Cantidad del grupo ${index + 1} del ejército ${side}`);
+      input.addEventListener('input', () => {
+        group.count = input.value;
+        input.setAttribute('aria-invalid', String(!isPositiveInteger(group.count)));
+        invalidate(); updateTotal(side);
+      });
+      quantity.append(input);
+      const remove = element('button', 'battle-remove', '×');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `Quitar grupo ${index + 1} del ejército ${side}`);
+      remove.title = 'Quitar grupo';
+      remove.addEventListener('click', () => {
+        armies[side] = armies[side].filter(item => item.key !== group.key);
+        invalidate(); renderArmy(side);
+        document.getElementById(`battle-add-${side.toLowerCase()}`).focus();
+      });
+      row.append(choose, quantity, remove); children.push(row);
+    });
+    container.replaceChildren(...children); updateTotal(side);
+  }
+  function addGroup(side, unitId = null, count = 10) {
+    if (armies[side].length >= MAX_GROUPS) return;
+    armies[side].push({ key: nextGroup++, unitId, count: String(count) });
+    invalidate(); renderArmy(side);
+  }
+
+  const picker = element('dialog', 'battle-picker'); picker.id = 'battle-unit-picker'; picker.setAttribute('aria-labelledby', 'battle-unit-picker-title');
+  const pickerHeading = element('header', 'battle-picker-heading');
+  const pickerTitle = element('h2', '', 'Elegir unidad'); pickerTitle.id = 'battle-unit-picker-title';
+  const closePicker = element('button', 'battle-picker-close', 'Cerrar'); closePicker.type = 'button'; closePicker.addEventListener('click', () => picker.close());
+  pickerHeading.append(pickerTitle, closePicker);
+  const searchWrap = element('div', 'battle-picker-search-wrap');
+  const search = element('input', 'battle-picker-search'); search.type = 'search'; search.placeholder = 'Buscar unidad'; search.autocomplete = 'off'; search.setAttribute('aria-label', 'Buscar unidad para la batalla');
+  const pickerHelp = element('p', 'battle-picker-help', 'Las unidades que este modelo no puede simular aparecen desactivadas.'); pickerHelp.id = 'battle-picker-help'; search.setAttribute('aria-describedby', pickerHelp.id);
+  searchWrap.append(search, pickerHelp);
+  const list = element('div', 'battle-picker-list'); list.id = 'battle-picker-results'; search.setAttribute('aria-controls', list.id);
+  picker.append(pickerHeading, searchWrap, list); document.body.append(picker);
+  let editing = null; let pickerReturn = null; let pickerButtons = [];
+  const choices = data.units.map(unit => ({ unit, profile: profileMap.get(Number(unit.id)), search: normalize(`${unit.label} ${unit.name} ${unit.values?.[2] || ''} ${unit.values?.[51] || ''}`) }));
+  function filterPicker() {
+    const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+    const matching = choices.filter(choice => terms.every(term => choice.search.includes(term)));
+    matching.sort((a,b) => Number(Boolean(b.profile?.supported)) - Number(Boolean(a.profile?.supported)));
+    const children = [];
+    for (const { unit, profile } of matching) {
+      const option = element('button', 'battle-picker-option'); option.type = 'button'; option.dataset.unitId = String(unit.id);
+      option.append(portrait(unit), unitDescription(unit));
+      option.disabled = !profile?.supported;
+      if (option.disabled) {
+        const reason = element('span', 'battle-unit-type', (profile?.reasons || []).map(cleanMessage).join(' ') || 'No se dispone de todos los datos necesarios.');
+        option.querySelector('.battle-unit-description').append(reason);
+      }
+      const selected = editing && armies[editing.side].find(group => group.key === editing.key)?.unitId === Number(unit.id);
+      if (selected) { option.classList.add('is-selected'); option.setAttribute('aria-current', 'true'); }
+      option.addEventListener('click', () => {
+        if (!editing || !profile?.supported) return;
+        const { side, key } = editing;
+        const group = armies[side].find(group => group.key === key);
+        if (!group) return;
+        group.unitId = Number(unit.id); invalidate(); renderArmy(side);
+        pickerReturn = document.querySelector(`#battle-army-${side.toLowerCase()} [data-group="${key}"] .battle-unit-choice`);
+        picker.close();
+      });
+      children.push(option);
+    }
+    pickerButtons = children.filter(button => !button.disabled);
+    if (!children.length) children.push(element('p', 'battle-picker-empty', 'No se encontraron unidades.'));
+    list.replaceChildren(...children); list.scrollTop = 0;
+  }
+  function openPicker(side, key, button) {
+    editing = { side, key }; pickerReturn = button;
+    pickerTitle.textContent = `Elegir unidad · Ejército ${side}`;
+    search.value = ''; filterPicker(); picker.showModal(); search.focus();
+  }
+  search.addEventListener('input', filterPicker);
+  picker.addEventListener('close', () => { editing = null; if (pickerReturn?.isConnected) pickerReturn.focus({ preventScroll: true }); });
+  picker.addEventListener('keydown', event => {
+    const index = pickerButtons.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (!pickerButtons.length) return;
+      event.preventDefault();
+      if (event.key === 'ArrowDown') pickerButtons[Math.min(index + 1, pickerButtons.length - 1)].focus();
+      else if (index <= 0) search.focus();
+      else pickerButtons[index - 1].focus();
+    } else if (event.key === 'Enter' && document.activeElement === search && search.value.trim() && pickerButtons[0]) { event.preventDefault(); pickerButtons[0].click(); }
+  });
+
+  function configuredArmy(side) {
+    if (!armies[side].length) throw new Error(`Añade al menos un tipo de unidad al ejército ${side}.`);
+    const merged = new Map();
+    for (const group of armies[side]) {
+      if (group.unitId == null) throw new Error(`Selecciona una unidad en todos los grupos del ejército ${side}.`);
+      if (!isPositiveInteger(group.count)) throw new Error(`Las cantidades del ejército ${side} deben ser números enteros entre 1 y ${MAX_GROUP_QUANTITY}.`);
+      const profile = profileMap.get(group.unitId);
+      if (!profile?.supported) throw new Error(`Una unidad del ejército ${side} no dispone de datos suficientes para esta simulación.`);
+      const existing = merged.get(group.unitId);
+      if (existing) existing.count += Number(group.count);
+      else merged.set(group.unitId, { unitId: group.unitId, count: Number(group.count), profile });
+    }
+    const result = [...merged.values()];
+    if (result.reduce((sum, group) => sum + group.count, 0) > MAX_TOTAL) throw new Error(`El ejército ${side} supera el máximo de ${MAX_TOTAL} unidades.`);
+    return result;
+  }
+  function drawOutcome(side, army, survivors) {
+    const target = document.getElementById(`battle-outcome-${side.toLowerCase()}`);
+    const initial = army.reduce((sum, group) => sum + group.count, 0);
+    const counts = new Map();
+    for (const group of survivors || []) counts.set(String(group.unitId), (counts.get(String(group.unitId)) || 0) + Number(group.survived || 0));
+    const remaining = army.reduce((sum, group) => sum + Math.min(group.count, Math.max(0, counts.get(String(group.unitId)) || 0)), 0);
+    const heading = element('header'); heading.append(element('h3', '', sideName(side)), element('p', '', `${fmt(remaining)} supervivientes · ${fmt(initial - remaining)} bajas`));
+    const wrap = element('div', 'battle-outcome-table-wrap');
+    const table = element('table'); const thead = element('thead'); const tr = element('tr');
+    for (const label of ['Unidad','Iniciales','Bajas','Quedan']) { const th = element('th', '', label); th.scope = 'col'; tr.append(th); }
+    thead.append(tr); const tbody = element('tbody');
+    for (const group of army) {
+      const unit = unitMap.get(group.unitId); const survived = Math.min(group.count, Math.max(0, counts.get(String(group.unitId)) || 0));
+      const row = element('tr'); const nameCell = element('td'); const identity = element('span', 'battle-result-unit');
+      identity.append(portrait(unit, ''), element('span', '', unit?.name || group.profile.name)); nameCell.append(identity);
+      row.append(nameCell, element('td', '', fmt(group.count)), element('td', '', fmt(group.count - survived)), element('td', '', fmt(survived))); tbody.append(row);
+    }
+    table.append(thead, tbody); wrap.append(table); target.replaceChildren(heading, wrap);
+    return { initial, remaining, losses: initial - remaining };
+  }
+  function drawChart(timeline) {
+    const frame = document.getElementById('battle-chart'); const target = document.getElementById('battle-chart-drawing');
+    const points = (timeline || []).filter(point => Number.isFinite(point.time) && Number.isFinite(point.a) && Number.isFinite(point.b));
+    if (points.length < 2) { frame.hidden = true; target.replaceChildren(); return; }
+    const NS = 'http://www.w3.org/2000/svg';
+    const svgEl = (tag, attrs, text) => { const node = document.createElementNS(NS, tag); for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, String(v)); if (text !== undefined) node.textContent = text; return node; };
+    const svg = svgEl('svg', { viewBox: '0 0 900 250', role: 'img', 'aria-labelledby': 'battle-chart-title battle-chart-description' });
+    svg.append(svgEl('title', { id: 'battle-chart-title' }, 'Unidades supervivientes a lo largo del combate'), svgEl('desc', { id: 'battle-chart-description' }, 'La línea azul representa al ejército A y la línea coral al ejército B.'));
+    const left=48, right=876, top=20, bottom=212;
+    const duration=Math.max(1,...points.map(point=>point.time)); const max=Math.max(1,...points.flatMap(point=>[point.a,point.b]));
+    const x=t=>left+(right-left)*t/duration; const y=n=>bottom-(bottom-top)*n/max;
+    for (let i=0;i<3;i++) { const value=max*i/2; const yp=y(value); svg.append(svgEl('line',{x1:left,y1:yp,x2:right,y2:yp,class:'battle-chart-axis'}), svgEl('text',{x:left-10,y:yp+4,'text-anchor':'end',class:'battle-chart-label'},fmt(value))); }
+    svg.append(svgEl('text',{x:left,y:239,'text-anchor':'middle',class:'battle-chart-label'},'0 s'), svgEl('text',{x:right,y:239,'text-anchor':'end',class:'battle-chart-label'},`${fmt(duration)} s`));
+    for (const [field,style] of [['a','battle-chart-a'],['b','battle-chart-b']]) {
+      const d=points.map((point,index)=>`${index?'L':'M'}${x(point.time).toFixed(2)},${y(point[field]).toFixed(2)}`).join(' ');
+      svg.append(svgEl('path',{d,fill:'none','stroke-width':3,class:style,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    target.replaceChildren(svg); frame.hidden=false;
+  }
+  function showResult(result, armyA, armyB) {
+    if (!result || !Number.isFinite(result.duration) || !Array.isArray(result.survivorsA) || !Array.isArray(result.survivorsB)) throw new Error('Invalid simulation result');
+    const a=drawOutcome('A',armyA,result.survivorsA); const b=drawOutcome('B',armyB,result.survivorsB);
+    const winner=['A','B','draw'].includes(result.winner)?result.winner:'unresolved';
+    resultSection.dataset.winner=winner;
+    document.getElementById('battle-result-title').textContent=winner==='A'?'Vence el ejército A':winner==='B'?'Vence el ejército B':winner==='draw'?'Empate':'Sin vencedor concluyente';
+    document.getElementById('battle-result-description').textContent=winner==='draw'?'Los dos ejércitos terminan sin unidades supervivientes.':winner==='unresolved'?'El enfrentamiento no se resuelve dentro del tiempo de la simulación.':`${fmt(winner==='A'?a.remaining:b.remaining)} unidades sobreviven en el ejército vencedor.`;
+    document.getElementById('battle-duration').textContent=`${fmt(result.duration)} s`;
+    drawChart(result.timeline);
+    const warnings=[...new Set((result.warnings || []).map(cleanMessage).filter(Boolean))];
+    const list=document.getElementById('battle-result-warning-list');list.replaceChildren(...warnings.map(text=>element('li','',text)));
+    document.getElementById('battle-result-warnings').hidden=!warnings.length;
+    resultSection.hidden=false;
+    resultSection.setAttribute('tabindex','-1');resultSection.focus({preventScroll:true});
+    resultSection.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  function aborted() { const error = new Error('Calculation cancelled'); error.name = 'AbortError'; return error; }
+  async function runEngine(input, runVersion) {
+    if (runVersion !== version) throw aborted();
+    const source = document.getElementById('battle-engine-script')?.textContent;
+    if (typeof Worker !== 'function' || !source) {
+      showFeedback('El cálculo puede tardar unos segundos.');
+      await new Promise(resolve => setTimeout(resolve, 20));
+      if (runVersion !== version) throw aborted();
+      return typeof engine.simulateAsync === 'function'
+        ? engine.simulateAsync(input, { shouldCancel: () => runVersion !== version })
+        : engine.simulate(input);
+    }
+    return new Promise((resolve, reject) => {
+      const wrapper = '\nself.onmessage = async function (event) { try { const result = await self.AoE4BattleEngine.simulate(event.data); self.postMessage({ok:true,result:result}); } catch (error) { self.postMessage({ok:false,error:String(error && error.message || error)}); } };';
+      const url = URL.createObjectURL(new Blob([source, wrapper], { type: 'text/javascript' }));
+      let worker;
+      try { worker = new Worker(url); }
+      catch (error) { URL.revokeObjectURL(url); reject(error); return; }
+      const job = { cancel: () => { cleanup(); reject(aborted()); } };
+      function cleanup() {
+        worker.terminate(); URL.revokeObjectURL(url);
+        if (activeJob === job) activeJob = null;
+      }
+      activeJob = job;
+      worker.onmessage = event => {
+        const message = event.data;
+        cleanup();
+        if (message?.ok) resolve(message.result);
+        else reject(new Error(message?.error || 'No simulation result'));
+      };
+      worker.onerror = event => { cleanup(); reject(new Error(event.message || 'Simulation worker failed')); };
+      try { worker.postMessage(input); }
+      catch (error) { cleanup(); reject(error); }
+    });
+  }
+  async function simulate() {
+    if (busy) return;
+    let armyA,armyB;
+    try { armyA=configuredArmy('A'); armyB=configuredArmy('B'); }
+    catch (error) { showFeedback(error.message,true); return; }
+    const startedVersion=version; setBusy(true);resultSection.hidden=true;
+    showFeedback('Calculando el enfrentamiento…');
+    try {
+      await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+      const result=await runEngine({armyA,armyB,options:{maxSeconds:600}},startedVersion);
+      if (startedVersion!==version) { showFeedback('Los ejércitos han cambiado. Vuelve a simular para obtener el nuevo resultado.');return; }
+      showFeedback('');showResult(result,armyA,armyB);
+    } catch (error) { if (error.name !== 'AbortError') { console.error('Battle simulation failed',error);showFeedback('No se ha podido calcular el combate. Revisa las unidades y cantidades e inténtalo de nuevo.',true); } }
+    finally { if (startedVersion===version) setBusy(false); }
+  }
+  function clearArmies() { armies.A=[];armies.B=[];invalidate();addGroup('A');addGroup('B'); }
+  function loadExample() {
+    const spears=supportedUnits.filter(unit=>{const p=profileMap.get(Number(unit.id));return p.tags.includes('infantry') && p.tags.includes('melee') && /spearman|spearmen|pikeman|pike/.test(normalize(unit.values?.[2])) && p.attacks.some(attack=>attack.bonuses.some(bonus=>bonus.targetTags.includes('cavalry')));});
+    const first=spears.find(unit=>Number(unit.values?.[14])===3) || spears[0] || supportedUnits[0];
+    const second=supportedUnits.find(unit=>/^caballero$/i.test(unit.name) && Number(unit.values?.[14])===Number(first?.values?.[14])) || supportedUnits.find(unit=>/^caballero$/i.test(unit.name)) || supportedUnits.find(unit=>/^jinete$/i.test(unit.name)) || supportedUnits.find(unit=>Number(unit.id)!==Number(first?.id)) || first;
+    armies.A=[];armies.B=[];invalidate();addGroup('A',first?Number(first.id):null,10);addGroup('B',second?Number(second.id):null,10);
+  }
+  document.getElementById('battle-add-a').addEventListener('click',()=>addGroup('A'));
+  document.getElementById('battle-add-b').addEventListener('click',()=>addGroup('B'));
+  document.getElementById('battle-clear').addEventListener('click',clearArmies);
+  document.getElementById('battle-example').addEventListener('click',loadExample);
+  document.getElementById('battle-swap').addEventListener('click',()=>{[armies.A,armies.B]=[armies.B,armies.A];invalidate();renderArmy('A');renderArmy('B');});
+  runButton.addEventListener('click',simulate);
+  cancelButton.addEventListener('click',()=>{invalidate();showFeedback('Cálculo cancelado.');});
+  loadExample();
 })();
 
 </script>
