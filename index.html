@@ -753,6 +753,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
             <option value="plain">No visualizar diferencias</option>
           </select>
         </label>
+        <label class="control" for="comparison-info">
+          <span>Información simple/detallada</span>
+          <select id="comparison-info" aria-controls="comparison-table">
+            <option value="simple">Simple</option>
+            <option value="detailed" selected>Detallada</option>
+          </select>
+        </label>
       </div>
       <p id="comparison-status" class="visually-hidden" role="status" aria-live="polite"></p>
     </header>
@@ -1345,10 +1352,11 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
   const data = window.AOE4_COMPARATOR;
   const countControl = document.getElementById('unit-count');
   const modeControl = document.getElementById('comparison-mode');
+  const infoControl = document.getElementById('comparison-info');
   const table = document.getElementById('comparison-table');
   const scroll = document.getElementById('comparison-scroll');
   const status = document.getElementById('comparison-status');
-  if (!data || !countControl || !modeControl || !table || !status) return;
+  if (!data || !countControl || !modeControl || !infoControl || !table || !status) return;
 
   const head = table.tHead || table.createTHead();
   const body = table.tBodies[0] || table.createTBody();
@@ -1356,6 +1364,7 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
   const minSlots = 2;
   const maxSlots = 20;
   const optionalCostColumns = new Set([52, 53, 54, 55, 58]);
+  const simpleHiddenColumns = new Set([2, 11, 12, 15, 16, 50, 3, 4, 5]);
   const leaderColors = new Map([
     [60, 'is-health-leader'],
     [61, 'is-armor-leader'], [62, 'is-armor-leader'],
@@ -1662,6 +1671,8 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
       if (!identity) eligible++;
       if (optionalCostColumns.has(row.col) && values.every(({ raw }) => textIsBlank(raw) || raw === 0 || raw === '0')) continue;
       if (row.hideEmpty && eligible > 25 && !anyValue) continue;
+      // Apply after the existing empty-row rules so their threshold stays the same.
+      if (infoControl.value === 'simple' && (row.kind === 'civs' || simpleHiddenColumns.has(row.col))) continue;
       const highlight = showLeaders ? leaderColors.get(row.col) : undefined;
       const scores = highlight ? values.map(comparableStat) : [];
       const comparable = scores.filter(Number.isFinite);
@@ -1700,6 +1711,7 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
     render();
   });
   modeControl.addEventListener('change', render);
+  infoControl.addEventListener('change', render);
   document.getElementById('clear-units')?.addEventListener('click', () => {
     selections.fill(null);
     render();
