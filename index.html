@@ -898,8 +898,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
         <label class="control" for="comparison-info">
           <span>Información simple/detallada</span>
           <select id="comparison-info" aria-controls="comparison-table">
-            <option value="simple">Simple</option>
-            <option value="detailed" selected>Detallada</option>
+            <option value="simple" selected>Simple</option>
+            <option value="detailed">Detallada</option>
           </select>
         </label>
       </div>
@@ -1564,6 +1564,7 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
   const scroll = document.getElementById('comparison-scroll');
   const status = document.getElementById('comparison-status');
   if (!data || !countControl || !modeControl || !infoControl || !table || !status) return;
+  infoControl.value = 'simple';
 
   const head = table.tHead || table.createTHead();
   const body = table.tBodies[0] || table.createTBody();
@@ -1919,6 +1920,12 @@ La guardia varega puede construir barcos de transporte y aumentar la armadura de
   });
   modeControl.addEventListener('change', render);
   infoControl.addEventListener('change', render);
+  window.addEventListener('pageshow', () => {
+    if (infoControl.value !== 'simple') {
+      infoControl.value = 'simple';
+      render();
+    }
+  });
   document.getElementById('clear-units')?.addEventListener('click', () => {
     selections.fill(null);
     render();
