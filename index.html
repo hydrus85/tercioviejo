@@ -825,6 +825,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 
 </style>
+<style id="site-navigation-styles">
+/* SITE_NAVIGATION_START */
+.site-header .site-nav, .site-header .site-tabs { row-gap: 0; }
+.site-header .site-tabs { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .site-header .site-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-header .site-tabs .site-tab { width: 100%; }
+  .site-header .site-nav .statistics-link { grid-column: 1 / -1; }
+}
+/* SITE_NAVIGATION_END */
+</style>
 </head>
 <body>
   <div class="site-shell">
@@ -838,7 +849,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
       <button type="button" class="site-tab" id="tab-rates" role="tab" aria-selected="false" aria-controls="panel-rates" tabindex="-1" data-section="tasas-de-recoleccion">Tasas de recolección</button>
       <button type="button" class="site-tab" id="tab-starting" role="tab" aria-selected="false" aria-controls="panel-starting" tabindex="-1" data-section="recursos-iniciales">Recursos iniciales</button>
       <button type="button" class="site-tab" id="tab-water" role="tab" aria-selected="false" aria-controls="panel-water" tabindex="-1" data-section="agua">Agua</button>
-    </div>
+        </div>
     <div class="site-dropdown" id="relic-dropdown">
       <button type="button" class="site-tab" id="relic-menu-toggle" aria-expanded="false" aria-controls="relic-menu">Reliquias y lugares sagrados <span aria-hidden="true">▾</span></button>
       <div class="site-submenu" id="relic-menu" hidden>
