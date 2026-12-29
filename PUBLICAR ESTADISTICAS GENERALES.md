@@ -1,3 +1,31 @@
+# Subir la web a GitHub
+
+Esta carpeta contiene la versión de publicación. Los HTML cargan algunos archivos
+de la carpeta `assets`; deben subirse juntos, conservando sus rutas.
+
+## Subida preparada en cuatro pasos
+
+Usa la carpeta `Subida_GitHub_en_4_pasos`, que está junto al ZIP.
+
+1. Entra en `01`, selecciona todo su contenido y arrástralo a **Add file → Upload files** en la raíz del repositorio. Confirma los cambios.
+2. Repite con el contenido de `02` y confirma los cambios.
+3. Repite con el contenido de `03` y confirma los cambios.
+4. Repite con el contenido de `04` y confirma los cambios.
+
+En cada paso se sube el contenido de la carpeta numerada. Las carpetas `01`, `02`,
+`03` y `04` sirven para organizar la subida y se quedan en tu ordenador.
+
+Al terminar, `index.html`, `estadisticas.html` y `japoneses.html` deben aparecer en
+la raíz del repositorio, y los archivos de `assets` dentro de `assets`.
+La web queda completa después de los cuatro pasos.
+Los tres primeros pasos suben las imágenes y los archivos de apoyo; el cuarto
+actualiza las páginas HTML.
+
+El ZIP es una copia de transporte: para usarlo, extráelo primero.
+Los HTML originales que puedes abrir por separado siguen en `aoe4_comparador`.
+
+---
+
 El gráfico de **Estadísticas 1v1 → Resumen** usa los histogramas públicos completos de AoE4 World: ELO de clasificatoria 1v1, puntos de clasificatoria 1v1 y ELO de partida rápida 1v1. Tras buscar a un jugador, permite consultar su posición con el valor actual correspondiente a cada clasificación. Cada actualización consulta solo dos páginas agregadas; no recorre perfiles, partidas ni páginas del ranking.
 
 Para activar la actualización diaria en [hydrus85/tercioviejo](https://github.com/hydrus85/tercioviejo):
@@ -20,5 +48,9 @@ python .github/scripts/update_general_statistics.py --site-dir .
 ```
 
 La fecha de captura indica cuándo se recogieron los histogramas. La fuente no indica aquí la fecha exacta de corte ni el criterio de actividad. Las series de ELO y puntos corresponden a distribuciones distintas y pueden tener poblaciones diferentes.
+
+El indicador **APM medio** utiliza los APM publicados en resúmenes de partidas ya recopilados y los detalles guardados en el navegador. Respeta los filtros del historial, indica su cobertura como X / N partidas y señala las medias parciales. El historial básico no incluye APM. La tarea diaria actualiza los histogramas de población; no descarga resúmenes ni completa automáticamente el APM de todo el historial.
+
+El indicador **Ratio E/P** usa los contadores publicados de unidades eliminadas y perdidas de esos mismos resúmenes. Muestra el cociente entre los totales y, por separado, la media de ratios de las partidas con pérdidas mayores que cero. Ambos respetan los filtros. La cobertura, los casos sin pérdidas y los totales 0 / 0 se indican expresamente; los datos ausentes no se sustituyen por cero. La tarea diaria tampoco descarga nuevos contadores de combate.
 
 Fuentes: [histogramas de clasificatoria](https://aoe4world.com/stats/rm_solo/ladder), [histograma de partida rápida](https://aoe4world.com/stats/qm_1v1/ladder), [frecuencia de actualización](https://aoe4world.com/faq), [uso responsable de los datos](https://aoe4world.com/api), [publicación de Pages con GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages), [desactivación y reactivación de flujos programados](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
