@@ -3,23 +3,21 @@
 Esta carpeta contiene la versión de publicación. Los HTML cargan algunos archivos
 de la carpeta `assets`; deben subirse juntos, conservando sus rutas.
 
-## Subida preparada en cuatro pasos
+## Subida preparada por pasos
 
-Usa la carpeta `Subida_GitHub_en_4_pasos`, que está junto al ZIP.
+Usa la carpeta `Subida_GitHub_por_pasos`, que está junto al ZIP.
 
 1. Entra en `01`, selecciona todo su contenido y arrástralo a **Add file → Upload files** en la raíz del repositorio. Confirma los cambios.
-2. Repite con el contenido de `02` y confirma los cambios.
-3. Repite con el contenido de `03` y confirma los cambios.
-4. Repite con el contenido de `04` y confirma los cambios.
+2. Repite con cada carpeta numerada siguiente, en orden, hasta la última.
 
-En cada paso se sube el contenido de la carpeta numerada. Las carpetas `01`, `02`,
-`03` y `04` sirven para organizar la subida y se quedan en tu ordenador.
+En cada paso se sube el contenido de la carpeta numerada. Estas carpetas sirven
+para organizar la subida y se quedan en tu ordenador.
 
-Al terminar, `index.html`, `estadisticas.html` y `japoneses.html` deben aparecer en
+Al terminar, `index.html`, `aoe2.html`, `estadisticas.html` y `japoneses.html` deben aparecer en
 la raíz del repositorio, y los archivos de `assets` dentro de `assets`.
-La web queda completa después de los cuatro pasos.
-Los tres primeros pasos suben las imágenes y los archivos de apoyo; el cuarto
-actualiza las páginas HTML.
+La web queda completa después de subir todas las carpetas numeradas.
+Los primeros pasos suben las imágenes y los archivos de apoyo; el último
+actualiza las páginas HTML. El selector permite cambiar entre AoE IV y AoE II.
 
 El ZIP es una copia de transporte: para usarlo, extráelo primero.
 Los HTML originales que puedes abrir por separado siguen en `aoe4_comparador`.
