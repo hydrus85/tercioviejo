@@ -350,6 +350,7 @@
 .season-history-season small{display:block;color:var(--gold-text);font-size:8px;font-weight:400;line-height:1.2}
 .season-history-badge{display:block;flex:none;width:16px;height:24px;object-fit:contain}
 .season-history-placeholder{display:grid;place-items:center;flex:none;width:16px;height:24px;border:1px solid #4f5d70;border-radius:4px;background:#111b29;color:#a6b0bd;font-size:11px}
+.season-history-peak>.season-history-badge,.season-history-peak>.season-history-placeholder{margin-inline:auto}
 .season-history-rank,.season-history-points{font-weight:600}
 .season-history-results>span+span{margin-left:5px}
 .hero .season-history-empty{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
@@ -628,7 +629,7 @@ body.stats-page .stats-content {
     <section id="dashboard" hidden aria-label="Estadísticas del jugador">
       <div class="player-bar" id="player-bar"><div class="player-actions"><button id="cancel" type="button" class="quiet" hidden>Detener carga</button><button id="export-csv" type="button" class="quiet">Exportar registro CSV</button></div></div>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 8px"><span id="history-coverage" class="muted" style="font-size:12px"></span></div><div id="load-status" class="status" role="status" aria-live="polite"></div><div class="progress-line" id="load-progress" hidden><div style="width:0"></div></div>
-      <div class="filters" aria-label="Filtros del historial"><div class="field kind-field"><label for="filter-kind">Tipo de partidas</label><select id="filter-kind"><option value="all">TODAS 1V1</option><option value="rm_1v1" selected>Ranked 1v1</option><option value="qm_1v1">Partidas rápidas 1v1</option></select></div><div class="field"><label for="filter-season">Temporada</label><select id="filter-season"><option value="all">Todas las temporadas</option></select></div><div class="field"><label for="filter-civ">Tu civilización</label><select id="filter-civ"><option value="all">Todas</option></select></div><div class="field"><label for="filter-opponent">Civilización rival</label><select id="filter-opponent"><option value="all">Todas</option></select></div><div class="field"><label for="filter-map">Mapa</label><select id="filter-map"><option value="all">Todos</option></select></div><div class="field date"><label for="filter-from">Desde</label><input id="filter-from" type="date"></div><div class="field date"><label for="filter-to">Hasta</label><input id="filter-to" type="date"></div><button id="filter-reset" class="filter-reset quiet" type="button">Restablecer</button></div>
+      <div class="filters" aria-label="Filtros del historial"><div class="field kind-field"><label for="filter-kind">Tipo de partidas</label><select id="filter-kind"><option value="all">TODAS 1V1</option><option value="rm_1v1" selected>Ranked 1v1</option><option value="qm_1v1">Partidas rápidas 1v1</option></select></div><div class="field"><label for="filter-season">Temporada</label><select id="filter-season"><option value="all">Todas las temporadas</option></select></div><div class="field"><label for="filter-civ">Tu civilización</label><select id="filter-civ"><option value="all">Todas</option></select></div><div class="field"><label for="filter-opponent">Civilización rival</label><select id="filter-opponent"><option value="all">Todas</option></select></div><div class="field opponent-name-field"><label for="filter-opponent-name">Nombre del rival</label><input id="filter-opponent-name" type="search" placeholder="Buscar jugador…" autocomplete="off" spellcheck="false" aria-label="Filtrar partidas por nombre del rival"></div><div class="field"><label for="filter-map">Mapa</label><select id="filter-map"><option value="all">Todos</option></select></div><div class="field date"><label for="filter-from">Desde</label><input id="filter-from" type="date"></div><div class="field date"><label for="filter-to">Hasta</label><input id="filter-to" type="date"></div><button id="filter-reset" class="filter-reset quiet" type="button">Restablecer</button></div>
       <div class="scope"><span id="scope-count"></span><span id="scope-cache"></span></div>
       <div class="tabs" role="tablist" aria-label="Apartados de estadísticas"><button id="tab-register" data-tab="register" role="tab" aria-selected="false" aria-controls="view-register" tabindex="-1">Registro de partidas</button><button id="tab-overview" data-tab="overview" role="tab" aria-selected="true" aria-controls="view-overview">Resumen</button><button id="tab-maps" data-tab="maps" role="tab" aria-selected="false" aria-controls="view-maps" tabindex="-1">Mapas</button></div>
       <section id="view-register" role="tabpanel" aria-labelledby="tab-register" hidden></section><section id="view-overview" role="tabpanel" aria-labelledby="tab-overview"><section id="player-season-history" class="season-history-card" aria-labelledby="season-history-title" hidden></section><section class="player-distribution" id="panel-generalstats" aria-labelledby="player-distribution-title">
@@ -974,10 +975,13 @@ function summarizeCombat(games) {
  */
 function buildStats(normalizedGames, requestedFilters = {}) {
   const allGames = [...normalizedGames].sort(compareGames);
-  const filters = { kind: 'all', season: 'all', from: '', to: '', civ: 'all', opponentCiv: 'all', map: 'all', ...requestedFilters };
+  const filters = { kind: 'all', season: 'all', from: '', to: '', civ: 'all', opponentCiv: 'all', opponentName: '', map: 'all', ...requestedFilters };
   const active = value => value !== 'all' && value !== '' && value !== null && value !== undefined;
   const modeGames = allGames.filter(g => !active(filters.kind) || g.kind === filters.kind);
+  const nameKey = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').trim().toLocaleLowerCase('es');
+  const opponentQuery = nameKey(filters.opponentName);
   const games = modeGames.filter(g =>
+    (!opponentQuery || nameKey(g.opponentName).includes(opponentQuery)) &&
     (!active(filters.season) || String(g.season) === String(filters.season)) &&
     (!filters.from || g.localDate && g.localDate >= filters.from) &&
     (!filters.to || g.localDate && g.localDate <= filters.to) &&
@@ -1268,6 +1272,25 @@ async function request(path, { signal, local = false } = {}) {
     clearTimeout(timer);
     signal?.removeEventListener('abort', cancel);
   }
+}
+
+// Seasonal ranked points, never a lifetime or matchmaking MMR peak.
+async function getSeasonPeak(profileId, season, { signal, current = false } = {}) {
+  const id = validId(profileId);
+  if (!Number.isSafeInteger(season) || season < 1) throw new ApiError('Temporada no válida.', { code: 'invalid_season' });
+  checkAbort(signal);
+  const key = `ranked-peak.v1.${id}.${season}`, cached = readCache(key);
+  const ttl = current || cached?.maxRating === null ? PROFILE_TTL : 30 * 24 * 60 * 60 * 1000;
+  if (cached?.profileId === id && cached?.season === season && fresh(cached, ttl)) return cached;
+  const data = await request(`/leaderboards/rm_solo?season=${season}&profile_id=${id}`, { signal });
+  if (data.key !== 'rm_solo' || Number(data.season) !== season || !Array.isArray(data.players))
+    throw new ApiError('Los datos no corresponden a la temporada solicitada.', { code: 'invalid_response' });
+  const player = data.players.find(player => Number(player?.profile_id) === id);
+  if (!player && data.players.length) throw new ApiError('La clasificación no corresponde al jugador solicitado.', { code: 'invalid_response' });
+  const value = player?.max_rating;
+  const result = { profileId: id, season, maxRating: typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null, cachedAt: Date.now() };
+  writeCache(key, result);
+  return result;
 }
 
 function summaryKey(profileId, gameId) { return `${profileId}:${gameId}`; }
@@ -1777,7 +1800,7 @@ async function loadHistory(id, { kind, signal, onProgress, maxPages, force = fal
   }
 }
 
-return {ApiError,getCachedSummary,getCachedSummaries,getGameSummary,searchPlayers,getProfile,getCachedHistory,fetchRankedHistory};
+return {ApiError,getCachedSummary,getCachedSummaries,getGameSummary,searchPlayers,getProfile,getSeasonPeak,getCachedHistory,fetchRankedHistory};
 })();
 
 const __seasons=(()=>{
@@ -1785,6 +1808,18 @@ const positiveInteger=value=>Number.isSafeInteger(value)&&value>0?value:null;
 const count=value=>Number.isSafeInteger(value)&&value>=0?value:null;
 const points=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0?value:null;
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+
+// Official ranked thresholds: season 1 differs from season 2 onwards.
+// https://support.ageofempires.com/hc/en-us/articles/48992885749780
+const rankLevels = ['bronze','silver','gold','platinum','diamond','conqueror'].flatMap(rank => [1,2,3].map(tier => `${rank}_${tier}`));
+const rankThresholds = [0,400,450,500,600,650,700,800,900,1000,1100,1150,1200,1300,1350,1400,1500,1600];
+const seasonOneThresholds = [0,400,600,770,800,840,880,930,980,1015,1050,1090,1130,1230,1300,1400,1500,1600];
+function rankFromPoints(value, season){
+  if(points(value)===null||positiveInteger(season)===null)return null;
+  const thresholds=season===1?seasonOneThresholds:rankThresholds;
+  for(let i=thresholds.length-1;i>=0;i--)if(value>=thresholds[i])return rankLevels[i];
+  return null;
+}
 
 function buildSeasonHistory(profile){
   if(!object(profile))return [];
@@ -1799,7 +1834,7 @@ function buildSeasonHistory(profile){
     const noResults=wins===0&&losses===0||games===0&&(wins===null||wins===0)&&(losses===null||losses===0);
     const publishedRate=typeof mode.win_rate==='number'&&Number.isFinite(mode.win_rate)&&mode.win_rate>=0&&mode.win_rate<=100?mode.win_rate:null;
     const winRate=noResults?null:publishedRate??(wins!==null&&losses!==null&&wins+losses>0?wins/(wins+losses)*100:null);
-    result.set(season,{season,current:current&&season===currentSeason,rank:positiveInteger(mode.rank),points:points(mode.rating),rankLevel:typeof mode.rank_level==='string'?mode.rank_level:null,wins,losses,winRate,games,sourceField});
+    result.set(season,{season,current:current&&season===currentSeason,rank:positiveInteger(mode.rank),points:points(mode.rating),rankLevel:typeof mode.rank_level==='string'?mode.rank_level:null,peakPoints:points(mode.max_rating),peakRankLevel:rankLevels.includes(mode.max_rank_level)?mode.max_rank_level:rankFromPoints(mode.max_rating,season),wins,losses,winRate,games,sourceField});
   }
   for(const {container,mode} of modes){
     add(mode,`${container}.rm_solo`,true);
@@ -1809,7 +1844,7 @@ function buildSeasonHistory(profile){
   return [...result.values()].sort((a,b)=>b.season-a.season);
 }
 
-return {buildSeasonHistory};
+return {buildSeasonHistory,rankFromPoints};
 })();
 
 document.querySelector('#brand-icon').src="data:image/png;base64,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";
@@ -1973,10 +2008,10 @@ document.querySelector('#brand-icon').src="data:image/png;base64,iVBORw0KGgoAAAA
 })();
 
 const __ui=(()=>{
-const { searchPlayers, getProfile, getCachedHistory, fetchRankedHistory, getGameSummary, getCachedSummaries }=__api;
+const { searchPlayers, getProfile, getCachedHistory, fetchRankedHistory, getGameSummary, getCachedSummaries, getSeasonPeak }=__api;
 const { normalizeGames, buildStats, enrichGameWithSummary, REGISTRY_COLUMNS }=__model;
 const { CIVS, THEME }=__catalog;
-const { buildSeasonHistory }=__seasons;
+const { buildSeasonHistory, rankFromPoints }=__seasons;
 const $ = selector => document.querySelector(selector);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const numberFmt = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
@@ -1991,7 +2026,7 @@ const civHTML = (id, name, flag, mini = false) => { const c = CIVS.find(c=>c.id=
 const civFlagOnly = c => {const src=CIVS.find(item=>item.id===c.id)?.flag||(String(c.flag||'').startsWith('data:image/')?c.flag:null);return src?`<img class="flag mini" src="${src}" alt="${escapeHTML(c.name)}">`:'';};
 const tableEmpty = text => `<div class="empty">${escapeHTML(text)}</div>`;
 const bar = (value, max, color = 'var(--gold)') => `<div class="bar-track"><div class="bar-fill" style="width:${max?Math.min(100,Math.max(0,value/max*100)):0}%;background:${color}"></div></div>`;
-const defaults = {kind:'rm_1v1',season:'all',civ:'all',opponentCiv:'all',map:'all',from:'',to:''};
+const defaults = {kind:'rm_1v1',season:'all',civ:'all',opponentCiv:'all',opponentName:'',map:'all',from:'',to:''};
 const state = {profile:null, games:[], stats:null, snapshot:null, historyKind:null, filters:{...defaults}, tab:'overview', controller:null, detailController:null, request:0, busy:false, backgroundRefresh:false, searching:false, page:0, pageSize:50, registerGroup:'Resumen', matrixMode:'rate', mapMode:'rate', opponentSearch:'', opponentsExpanded:false, searchQuery:'', searchPage:1, dialogGameId:null, detailedCache:new Map(), sync:{timer:null,nextAt:null,lastChecked:null,failures:0,stopped:false}};
 // Reuse only public summaries already collected for this project. A match must
 // still pass the model's exact game, player, opponent, civ and result checks.
@@ -2023,10 +2058,10 @@ function combinedHistory(parts,kinds){
     warning:warnings.length?warnings.join(' '):null,error:errors.length?{...errors[0].error,message:errors.map(s=>`${kindLabel(s.kind)}: ${s.error.message}`).join(' '),retryAfter:Math.max(...errors.map(s=>s.error.retryAfter||0))}:null};
 }
 function setProgress(s){if(state.backgroundRefresh)return;const all=s.totalCount||s.games?.length||0,count=s.games?.length||0;status('#load-status',s.phase==='checking'?'Comprobando si hay partidas nuevas…':`Cargando ${kindLabel(state.filters.kind)} · ${integer(count)}${all?` de ${integer(all)}`:''} partidas`,true);$('#load-progress div').style.width=`${all?Math.min(100,count/all*100):5}%`;}
-function readFilters(){return {kind:$('#filter-kind').value,season:$('#filter-season').value,civ:$('#filter-civ').value,opponentCiv:$('#filter-opponent').value,map:$('#filter-map').value,from:$('#filter-from').value,to:$('#filter-to').value};}
-function resetFilters(){const previous=state.filters.kind;state.filters={...defaults};for(const [key,id] of Object.entries({kind:'kind',season:'season',civ:'civ',opponentCiv:'opponent',map:'map',from:'from',to:'to'}))$('#filter-'+id).value=defaults[key];state.page=0;if(previous!==defaults.kind&&state.profile?.profile_id)loadPlayer(state.profile.profile_id,{kind:defaults.kind});else{renderFilters();render();}}
+function readFilters(){return {kind:$('#filter-kind').value,season:$('#filter-season').value,civ:$('#filter-civ').value,opponentCiv:$('#filter-opponent').value,opponentName:$('#filter-opponent-name').value,map:$('#filter-map').value,from:$('#filter-from').value,to:$('#filter-to').value};}
+function resetFilters(){const previous=state.filters.kind;state.filters={...defaults};for(const [key,id] of Object.entries({kind:'kind',season:'season',civ:'civ',opponentCiv:'opponent',opponentName:'opponent-name',map:'map',from:'from',to:'to'}))$('#filter-'+id).value=defaults[key];state.page=0;if(previous!==defaults.kind&&state.profile?.profile_id)loadPlayer(state.profile.profile_id,{kind:defaults.kind});else{renderFilters();render();}}
 function fillOptions(select,options,label,value,selected){select.innerHTML=`<option value="all">${label}</option>`+options.map(o=>`<option value="${escapeHTML(value(o))}">${escapeHTML(o.name??o)}</option>`).join('');select.value=options.some(o=>String(value(o))===String(selected))?selected:'all';}
-function renderFilters(){const options=buildStats(state.games,{kind:state.filters.kind}).options;$('#filter-kind').value=state.filters.kind;fillOptions($('#filter-season'),options.seasons.map(x=>({id:x,name:`Temporada ${x}`})),'Todas las temporadas',o=>o.id,state.filters.season);$('#filter-season').disabled=state.filters.kind==='qm_1v1';fillOptions($('#filter-civ'),options.civilizations,'Todas',o=>o.id,state.filters.civ);fillOptions($('#filter-opponent'),options.civilizations,'Todas',o=>o.id,state.filters.opponentCiv);fillOptions($('#filter-map'),options.maps,'Todos',o=>o.id,state.filters.map);state.filters=readFilters();}
+function renderFilters(){$('#filter-opponent-name').value=state.filters.opponentName||'';const options=buildStats(state.games,{kind:state.filters.kind}).options;$('#filter-kind').value=state.filters.kind;fillOptions($('#filter-season'),options.seasons.map(x=>({id:x,name:`Temporada ${x}`})),'Todas las temporadas',o=>o.id,state.filters.season);$('#filter-season').disabled=state.filters.kind==='qm_1v1';fillOptions($('#filter-civ'),options.civilizations,'Todas',o=>o.id,state.filters.civ);fillOptions($('#filter-opponent'),options.civilizations,'Todas',o=>o.id,state.filters.opponentCiv);fillOptions($('#filter-map'),options.maps,'Todos',o=>o.id,state.filters.map);state.filters=readFilters();}
 function updateAvatar(profile){
   const host=$('#player-avatar'),initial=Array.from(profile.name||'A')[0].toLocaleUpperCase();
   const sources=[profile.avatars?.full,profile.avatars?.medium,profile.avatars?.small].filter((value,index,all)=>{
@@ -2045,18 +2080,63 @@ function updateAvatar(profile){
   });
   host.replaceChildren(img);img.src=sources[0];
 }
+// At most two small leaderboard requests at a time, scoped to the selected player.
+let seasonPeaks = null;
+function ensureSeasonPeaks(profile, rows){
+  const id=Number(profile.profile_id);
+  if(seasonPeaks?.profileId!==id){
+    seasonPeaks?.controller.abort();
+    seasonPeaks={profileId:id,controller:new AbortController(),entries:new Map(),queue:[],active:0};
+  }
+  const bucket=seasonPeaks,now=Date.now();
+  for(const row of rows){
+    if(row.peakRankLevel||row.games===0||row.wins===0&&row.losses===0)continue;
+    const previous=bucket.entries.get(row.season);
+    if(previous&&(previous.status==='loading'||previous.expiresAt>now))continue;
+    bucket.entries.set(row.season,{status:'loading'});
+    bucket.queue.push(row);
+  }
+  function pump(){
+    if(bucket!==seasonPeaks||bucket.controller.signal.aborted)return;
+    while(bucket.active<2&&bucket.queue.length){
+      const row=bucket.queue.shift();bucket.active++;
+      getSeasonPeak(id,row.season,{signal:bucket.controller.signal,current:row.current}).then(result=>{
+        const ttl=row.current||result.maxRating===null?5*60*1000:30*24*60*60*1000;
+        bucket.entries.set(row.season,{status:result.maxRating===null?'missing':'ready',points:result.maxRating,expiresAt:result.cachedAt+ttl});
+      }).catch(error=>{
+        if(error.name!=='AbortError')bucket.entries.set(row.season,{status:'error',expiresAt:Date.now()+Math.max(5*60*1000,(error.retryAfter||0)*1000)});
+        if(error.code==='rate_limit'){
+          for(const pending of bucket.queue)bucket.entries.set(pending.season,{status:'error',expiresAt:Date.now()+Math.max(5*60*1000,(error.retryAfter||0)*1000)});
+          bucket.queue=[];
+        }
+      }).finally(()=>{
+        bucket.active--;
+        if(bucket===seasonPeaks&&!bucket.controller.signal.aborted&&Number(state.profile?.profile_id)===id){renderSeasonHistory(state.profile);pump();}
+      });
+    }
+  }
+  pump();
+  return bucket.entries;
+}
 function renderSeasonHistory(profile){
   const host=$('#player-season-history'),ready=Boolean(profile.profile_id&&state.profileReady);
   host.hidden=!ready;
-  if(!ready){host.replaceChildren();delete host.dataset.historyKey;return;}
-  const rows=buildSeasonHistory(profile),key=JSON.stringify([profile.profile_id,rows]);
+  if(!ready){seasonPeaks?.controller.abort();seasonPeaks=null;host.replaceChildren();delete host.dataset.historyKey;return;}
+  const rows=buildSeasonHistory(profile),peaks=ensureSeasonPeaks(profile,rows);
+  const key=JSON.stringify([profile.profile_id,rows,rows.map(row=>peaks.get(row.season))]);
   if(host.dataset.historyKey===key)return;
   host.dataset.historyKey=key;
-  const table=entries=>`<div class="season-history-block"><table class="season-history-table"><thead><tr><th scope="col">Temporada</th><th scope="col">Puesto</th><th scope="col">Puntos</th><th scope="col">% victorias</th><th scope="col">V / D</th></tr></thead><tbody>${entries.map(row=>{
+  const table=entries=>`<div class="season-history-block"><table class="season-history-table"><thead><tr><th scope="col" title="Icono del rango final; en la temporada abierta se muestra el rango actual.">Temporada / final</th><th scope="col">Máximo</th><th scope="col">Puesto</th><th scope="col">Puntos</th><th scope="col">% victorias</th><th scope="col">V / D</th></tr></thead><tbody>${entries.map(row=>{
     const badge=window.__aoePlayerRating?.getRankBadge(row.rankLevel);
-    const title=row.rankLevel==='unranked'?'Sin clasificar':badge?.rankLabel||'Liga no publicada';
+    const label=row.rankLevel==='unranked'?'Sin clasificar':badge?.rankLabel||'Liga no publicada';
+    const title=`${row.current?'Rango actual':'Rango final'}: ${label}`;
+    const peak=peaks.get(row.season),peakPoints=row.peakPoints??peak?.points??null;
+    const peakLevel=row.peakRankLevel||rankFromPoints(peakPoints,row.season);
+    const peakBadge=window.__aoePlayerRating?.getRankBadge(peakLevel);
+    const peakTitle=peakBadge?`Máximo: ${peakBadge.rankLabel}${peakPoints===null?'':` · ${integer(peakPoints)} puntos`}`:peak?.status==='loading'?'Cargando rango máximo…':row.games===0||row.wins===0&&row.losses===0?'Sin partidas clasificatorias':'Rango máximo no publicado o no disponible';
+    const peakIcon=peakBadge?`<img class="season-history-badge" src="${escapeHTML(peakBadge.rankIcon)}" alt="${escapeHTML(peakTitle)}" title="${escapeHTML(peakTitle)}" width="16" height="24">`:`<span class="season-history-placeholder" role="img" aria-label="${escapeHTML(peakTitle)}" title="${escapeHTML(peakTitle)}">${peak?.status==='loading'?'…':'—'}</span>`;
     const rank=row.rank===null?'—':`#${integer(row.rank)}`;
-    return `<tr data-season="${row.season}" data-current="${row.current}" data-source-field="${escapeHTML(row.sourceField)}"><th scope="row"><span class="season-history-season">${badge?`<img class="season-history-badge" src="${escapeHTML(badge.rankIcon)}" alt="${escapeHTML(title)}" title="${escapeHTML(title)}" width="16" height="24">`:`<span class="season-history-placeholder" role="img" aria-label="${escapeHTML(title)}" title="${escapeHTML(title)}">${row.rankLevel==='unranked'?'–':'?'}</span>`}<span>T${row.season}${row.current?'<small>Actual</small>':''}</span></span></th><td class="season-history-rank">${rank}</td><td class="season-history-points">${row.points===null?'—':integer(row.points)}</td><td class="season-history-winrate">${row.winRate===null?'—':percent(row.winRate)}</td><td class="season-history-results"><span class="good">${row.wins===null?'—':integer(row.wins)} V</span><span class="bad">${row.losses===null?'—':integer(row.losses)} D</span></td></tr>`;
+    return `<tr data-season="${row.season}" data-current="${row.current}" data-source-field="${escapeHTML(row.sourceField)}"><th scope="row"><span class="season-history-season">${badge?`<img class="season-history-badge" src="${escapeHTML(badge.rankIcon)}" alt="${escapeHTML(title)}" title="${escapeHTML(title)}" width="16" height="24">`:`<span class="season-history-placeholder" role="img" aria-label="${escapeHTML(title)}" title="${escapeHTML(title)}">${row.rankLevel==='unranked'?'—':'?'}</span>`}<span>T${row.season}${row.current?'<small>Actual</small>':''}</span></span></th><td class="season-history-peak" data-rank-level="${escapeHTML(peakLevel||'')}" data-points="${peakPoints??''}">${peakIcon}</td><td class="season-history-rank">${rank}</td><td class="season-history-points">${row.points===null?'—':integer(row.points)}</td><td class="season-history-winrate">${row.winRate===null?'—':percent(row.winRate)}</td><td class="season-history-results"><span class="good">${row.wins===null?'—':integer(row.wins)} V</span><span class="bad">${row.losses===null?'—':integer(row.losses)} D</span></td></tr>`;
   }).join('')}</tbody></table></div>`;
   host.innerHTML=`<div class="season-history-heading"><h2 id="season-history-title">Historial clasificatorio 1v1</h2></div>${rows.length?`<div class="season-history-tables">${table(rows)}</div>`:'<p class="season-history-empty">No hay historial clasificatorio publicado.</p>'}`;
 }
@@ -2415,7 +2495,8 @@ $('.player-lookup').addEventListener('focusout',e=>{if(!e.currentTarget.contains
 document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{$('#player-search').value=b.dataset.example;search(b.dataset.example);}));
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)selectTab(b.dataset.tab);});
 $('.tabs').addEventListener('keydown',e=>{const buttons=[...document.querySelectorAll('[data-tab]')],i=buttons.indexOf(document.activeElement);if(i<0||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;selectTab(buttons[n].dataset.tab);buttons[n].focus();});
-$('.filters').addEventListener('change',e=>{state.filters=readFilters();if(e.target.id==='filter-kind'){state.filters.season='all';$('#filter-season').value='all';state.page=0;if(state.profile?.profile_id)loadPlayer(state.profile.profile_id,{kind:state.filters.kind});return;}if(state.filters.from&&state.filters.to&&state.filters.from>state.filters.to){showNotice('La fecha inicial debe ser anterior o igual a la final.','warning');return;}showNotice();state.page=0;render();});
+$('#filter-opponent-name').addEventListener('input',e=>{if(e.isComposing)return;state.filters=readFilters();state.page=0;render();});
+$('.filters').addEventListener('change',e=>{if(e.target.id==='filter-opponent-name')return;state.filters=readFilters();if(e.target.id==='filter-kind'){state.filters.season='all';$('#filter-season').value='all';state.page=0;if(state.profile?.profile_id)loadPlayer(state.profile.profile_id,{kind:state.filters.kind});return;}if(state.filters.from&&state.filters.to&&state.filters.from>state.filters.to){showNotice('La fecha inicial debe ser anterior o igual a la final.','warning');return;}showNotice();state.page=0;render();});
 $('#filter-reset').addEventListener('click',resetFilters);$('#cancel').addEventListener('click',()=>{state.sync.stopped=true;clearAutoUpdate();state.controller?.abort();state.detailController?.abort();});$('#export-csv').addEventListener('click',exportCSV);$('#dialog-close').addEventListener('click',()=>$('#game-dialog').close());$('#game-dialog').addEventListener('click',e=>{if(e.target===$('#game-dialog'))$('#game-dialog').close();});
 document.addEventListener('click',e=>{const openOpponents=e.target.closest('[data-scroll-opponents]');if(openOpponents){state.opponentsExpanded=true;renderOpponents();openOpponents.setAttribute('aria-expanded','true');$('#overview-opponents')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}const go=e.target.closest('[data-go]');if(go){selectTab(go.dataset.go);}const detail=e.target.closest('[data-detail]');if(detail)openDialog(detail.dataset.detail);const one=e.target.closest('[data-load-one]');if(one){const g=state.games.find(x=>x.id===one.dataset.loadOne);if(g)completeDetails([g],{dialog:true});}if(e.target.closest('[data-complete-page]'))completeDetails(pageGames());if(e.target.closest('[data-load-more]'))loadPlayer(state.profile.profile_id,{loadMore:true});const pager=e.target.closest('[data-page]');if(pager){state.page+=pager.dataset.page==='next'?1:-1;renderRegister();}});
 document.addEventListener('change',e=>{if(e.target.id==='matrix-mode'){state.matrixMode=e.target.value;renderCivs();}if(e.target.id==='map-mode'){state.mapMode=e.target.value;renderMaps();}if(e.target.id==='registry-group'){state.registerGroup=e.target.value;renderRegister();}});
