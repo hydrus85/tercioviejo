@@ -40,6 +40,11 @@
     .civs-matrix .flag.mini{display:block;width:22px;height:14px;margin:0 auto 4px}
     .civs-matrix .civ-code{display:block;font-size:8px;font-weight:600;white-space:normal}
     .civs-matrix .heat span{font-size:8px;margin-top:2px}
+    .civs-matrix td.matchup-cell{padding:0}
+    .civs-matrix .matchup-button{display:block;width:100%;min-height:26px;margin:0;padding:6px 2px;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:center}
+    .civs-matrix .matchup-button:hover{background:#ffffff12}
+    .civs-matrix .matchup-button:focus-visible{outline:2px solid #fff1bd;outline-offset:-2px}
+    .civs-matrix .matchup-button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gold)}
     .civs-matrix .summary-start{border-inline-start:2px solid var(--gold)}
     .civs-matrix .summary-stat{padding:6px 5px;text-align:right;font-size:10px;font-weight:600}
     .civs-matrix th.civ-summary-label{min-width:0;position:sticky;left:0;z-index:3;padding:7px;text-align:left;white-space:normal;color:var(--gold-text);background:#2a3e57;box-shadow:1px 0 var(--edge)}
@@ -112,7 +117,7 @@
     #view-overview .overview-info{margin:0}
     #view-overview .overview-opponents-section{margin-top:12px;scroll-margin-top:16px}
     #view-overview .overview-opponents-section .panel{margin-bottom:0}
-    #view-overview .row-list{gap:8px}
+    #view-overview .row-list{gap:8px;grid-template-columns:minmax(0,1fr)}
     #view-overview .rank-row{gap:8px}
     #view-overview .rank-row .title,#view-overview .rank-row .values{font-size:11px}
     #view-overview .bar-track{height:4px;margin-top:4px}
@@ -266,6 +271,7 @@
 }
 /* SITE_NAVIGATION_END */
 
+
   #panel-generalstats{display:block;min-width:0;margin:0;padding:14px;background:#151e2c;border:1px solid #304158;border-radius:12px;color:#e8edf5;box-sizing:border-box}
 .generalstats-player-combat{align-items:flex-start}.generalstats-combat-mean{display:block;font-size:10px;color:#c5d3e4;margin-top:2px}
 .generalstats-player-apm{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:8px 0;padding:7px 8px;min-height:42px;border:1px solid #34475e;border-radius:5px;background:#1a293a;font-size:11px;color:#c5d3e4;overflow-wrap:anywhere}.generalstats-player-apm[hidden]{display:none}.generalstats-player-apm strong{color:#f2d89e;font-size:15px;font-variant-numeric:tabular-nums}.generalstats-player-apm .generalstats-apm-coverage{font-size:10px;color:#b5c5d9}.generalstats-apm-note{font-size:10px;line-height:1.55;color:#b5c5d9;margin:6px 0 10px}
@@ -303,6 +309,12 @@
 
 /* Two compact match blocks share the same page, fields and controls. */
 .registry-panel{padding:16px}
+.overview-matchup-section{margin-top:14px;scroll-margin-top:16px}
+.matchup-selection{display:flex;flex-wrap:wrap;gap:10px 24px;margin:10px 0;color:var(--gold-text)}
+.matchup-selection>span{display:flex;align-items:center;gap:7px}
+.matchup-registry-panel>.table-tools{margin-top:10px}
+#matchup-registry-title{overflow-wrap:anywhere;scroll-margin-top:16px}
+#matchup-registry-title:focus{outline:none}
 .registry-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .registry-block{min-width:0}
 .registry-block>.table-wrap{max-height:none;overflow-x:auto;overflow-y:hidden}
@@ -350,7 +362,6 @@
 .season-history-season small{display:block;color:var(--gold-text);font-size:8px;font-weight:400;line-height:1.2}
 .season-history-badge{display:block;flex:none;width:16px;height:24px;object-fit:contain}
 .season-history-placeholder{display:grid;place-items:center;flex:none;width:16px;height:24px;border:1px solid #4f5d70;border-radius:4px;background:#111b29;color:#a6b0bd;font-size:11px}
-.season-history-peak>.season-history-badge,.season-history-peak>.season-history-placeholder{margin-inline:auto}
 .season-history-rank,.season-history-points{font-weight:600}
 .season-history-results>span+span{margin-left:5px}
 .hero .season-history-empty{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
@@ -362,6 +373,8 @@
   .season-history-table thead th{font-size:10px}
 }
 @media(max-width:400px){.season-history-table th,.season-history-table td,.season-history-table thead th{padding-inline:3px}}
+
+.season-history-peak>.season-history-badge,.season-history-peak>.season-history-placeholder{margin-inline:auto}
 
 /* Player dashboard with a black background and compact independent columns. */
 body{background:#000}
@@ -1161,6 +1174,7 @@ function enrichGameWithSummary(game, summary) {
   return out;
 }
 
+
 return {CIVILIZATIONS,MAP_NAMES,REGISTRY_COLUMNS,TIME_ZONE,normalizeGames,summarizeApm,summarizeCombat,buildStats,enrichGameWithSummary};
 })();
 
@@ -1800,7 +1814,8 @@ async function loadHistory(id, { kind, signal, onProgress, maxPages, force = fal
   }
 }
 
-return {ApiError,getCachedSummary,getCachedSummaries,getGameSummary,searchPlayers,getProfile,getSeasonPeak,getCachedHistory,fetchRankedHistory};
+
+return {ApiError,getSeasonPeak,getCachedSummary,getCachedSummaries,getGameSummary,searchPlayers,getProfile,getCachedHistory,fetchRankedHistory};
 })();
 
 const __seasons=(()=>{
@@ -1844,7 +1859,8 @@ function buildSeasonHistory(profile){
   return [...result.values()].sort((a,b)=>b.season-a.season);
 }
 
-return {buildSeasonHistory,rankFromPoints};
+
+return {rankFromPoints,buildSeasonHistory};
 })();
 
 document.querySelector('#brand-icon').src="data:image/png;base64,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";
@@ -2027,7 +2043,7 @@ const civFlagOnly = c => {const src=CIVS.find(item=>item.id===c.id)?.flag||(Stri
 const tableEmpty = text => `<div class="empty">${escapeHTML(text)}</div>`;
 const bar = (value, max, color = 'var(--gold)') => `<div class="bar-track"><div class="bar-fill" style="width:${max?Math.min(100,Math.max(0,value/max*100)):0}%;background:${color}"></div></div>`;
 const defaults = {kind:'rm_1v1',season:'all',civ:'all',opponentCiv:'all',opponentName:'',map:'all',from:'',to:''};
-const state = {profile:null, games:[], stats:null, snapshot:null, historyKind:null, filters:{...defaults}, tab:'overview', controller:null, detailController:null, request:0, busy:false, backgroundRefresh:false, searching:false, page:0, pageSize:50, registerGroup:'Resumen', matrixMode:'rate', mapMode:'rate', opponentSearch:'', opponentsExpanded:false, searchQuery:'', searchPage:1, dialogGameId:null, detailedCache:new Map(), sync:{timer:null,nextAt:null,lastChecked:null,failures:0,stopped:false}};
+const state = {profile:null, games:[], stats:null, snapshot:null, historyKind:null, filters:{...defaults}, tab:'overview', controller:null, detailController:null, request:0, busy:false, backgroundRefresh:false, searching:false, page:0, pageSize:50, registerGroup:'Resumen', matchup:null, matrixMode:'rate', mapMode:'rate', opponentSearch:'', opponentsExpanded:false, searchQuery:'', searchPage:1, dialogGameId:null, detailedCache:new Map(), sync:{timer:null,nextAt:null,lastChecked:null,failures:0,stopped:false}};
 // Reuse only public summaries already collected for this project. A match must
 // still pass the model's exact game, player, opponent, civ and result checks.
 // These compact observations provide APM and combat counters, never full detail coverage.
@@ -2191,7 +2207,7 @@ async function loadPlayer(profileId,{kind=state.filters.kind,force=false,loadMor
   $('#welcome').hidden=true;$('#dashboard').hidden=false;
   const changed=String(state.profile?.profile_id)!==String(profileId),scopeChanged=state.historyKind!==kind;
   state.filters.kind=kind;$('#filter-kind').value=kind;state.historyKind=kind;
-  if(changed){state.opponentsExpanded=false;state.opponentSearch='';state.games=[];state.filters={...defaults,kind};$('#filter-from').value='';$('#filter-to').value='';state.page=0;state.detailedCache=new Map();state.snapshot=null;state.profileReady=false;state.profile={profile_id:profileId,name:`Jugador ${profileId}`};state.sync.failures=0;state.sync.lastChecked=null;}
+  if(changed){state.opponentsExpanded=false;state.opponentSearch='';state.matchup=null;state.games=[];state.filters={...defaults,kind};$('#filter-from').value='';$('#filter-to').value='';state.page=0;state.detailedCache=new Map();state.snapshot=null;state.profileReady=false;state.profile={profile_id:profileId,name:`Jugador ${profileId}`};state.sync.failures=0;state.sync.lastChecked=null;}
   else if(scopeChanged){state.games=[];state.snapshot=null;state.page=0;state.sync.failures=0;state.sync.lastChecked=null;}
   updatePlayer();if(changed||scopeChanged){renderFilters();render();}
   const kinds=historyKinds(kind),parts=new Map(kinds.map(scope=>[scope,getCachedHistory(profileId,{kind:scope})]).filter(([,snapshot])=>snapshot));
@@ -2293,6 +2309,14 @@ function render(){state.stats=buildStats(state.games,state.filters);renderPlayer
 function renderActive(){if(!state.stats)return;({overview:renderOverview,maps:renderMaps,register:renderRegister}[state.tab])();}
 function selectTab(tab){const scrollCivs=tab==='civs';if(scrollCivs||tab==='opponents')tab='overview';if(!['register','overview','maps'].includes(tab))return;state.tab=tab;document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===tab);b.tabIndex=b.dataset.tab===tab?0:-1;});render();if(scrollCivs)$('#overview-civilizations')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
 function cellRate(a,mode='rate'){if(!a||!a.total)return '<td class="absent" title="Sin partidas">—</td>';if(mode!=='rate')return `<td title="${integer(a.total)} partidas; ${integer(a.valid)} con resultado válido">${integer(mode==='wins'?a.wins:mode==='losses'?a.losses:a.total)}</td>`;if(!a.valid)return `<td class="absent" title="${integer(a.total)} partidas sin resultado válido">n.a.</td>`;const r=a.winRate/100;const hue=r>=.5?`rgba(44, ${Math.round(75+r*40)}, 94, .88)`:`rgba(${Math.round(110-r*50)}, 54, 72, .88)`;return `<td class="heat" style="--heat:${hue}" title="${a.wins} victorias / ${a.valid} partidas con resultado · ${a.losses} derrotas${a.total>a.valid?` · ${a.total-a.valid} sin resultado`:''}">${percent(a.winRate)}<span>${integer(a.valid)} p.</span></td>`;}
+function matchupCell(a,civ,opponent){
+  const selected=state.matchup?.profileId===String(state.profile?.profile_id)&&state.matchup.civId===civ.id&&state.matchup.opponentCivId===opponent.id;
+  const label=`Ver partidas: ${civ.name} contra ${opponent.name} · ${integer(a?.total||0)} partidas`;
+  return cellRate(a,state.matrixMode).replace(/^<td([^>]*)>([\s\S]*)<\/td>$/,(_,attributes,content)=>{
+    attributes=/class="/.test(attributes)?attributes.replace('class="','class="matchup-cell '):` class="matchup-cell"${attributes}`;
+    return `<td${attributes}><button type="button" class="matchup-button" data-matchup-civ="${escapeHTML(civ.id)}" data-matchup-opponent="${escapeHTML(opponent.id)}" aria-controls="overview-matchup-registry" aria-pressed="${selected}" aria-label="${escapeHTML(label)}">${content}</button></td>`;
+  });
+}
 function periodText(){const s=state.stats.summary;return s.firstDate?`${day(s.firstDate)} — ${day(s.lastDate)}`:'Sin fechas disponibles';}
 function metric(label,value,sub='',css=''){return `<div class="metric"><div class="metric-label">${label}</div><div class="metric-value ${css}">${value}</div><small>${sub}</small></div>`;}
 function rankedList(items,label,max=6){const list=items.filter(x=>x.total).slice(0,max);return list.length?`<div class="row-list">${list.map((x,i)=>`<div class="rank-row"><span class="rank">${i+1}</span><div class="main"><div class="title"><span>${label(x)}</span><span class="values">${integer(x.total)} <span class="muted">p.</span> · <span class="gold">${percent(x.winRate)}</span></span></div>${bar(x.total,list[0].total)}</div></div>`).join('')}</div>`:tableEmpty('Todavía no hay partidas en esta selección.');}
@@ -2335,11 +2359,11 @@ function renderOverview(){
       </div>
     <div class="overview-info" id="overview-extra-panels"><div class="panel" data-overview-extra="civs"><div class="panel-top"><h2>Civilizaciones más utilizadas</h2><button class="small quiet" data-go="civs">Ver cruces →</button></div>${rankedList([...state.stats.civUsage].sort((a,b)=>b.total-a.total),c=>civHTML(c.id,c.name,c.flag))}</div><div class="panel" data-overview-extra="opponents"><div class="panel-top"><h2>Rivales habituales</h2><button class="small quiet" data-scroll-opponents aria-controls="overview-opponents" aria-expanded="${state.opponentsExpanded}">Ver todos ↓</button></div>${rankedList(state.stats.opponents,c=>escapeHTML(c.name))}</div><div class="panel" data-overview-extra="history"><h2>Datos del historial</h2><div class="kpi-inline"><span>Periodo de la selección</span><b>${periodText()}</b></div><div class="kpi-inline"><span>Tiempo total registrado</span><b>${duration(s.durationSeconds)}</b></div><div class="kpi-inline"><span>Racha al final de la selección</span><b>${st.current.length?`${integer(st.current.length)} ${st.current.type==='win'?'victorias':'derrotas'}`:'Sin racha'}</b></div><div class="kpi-inline"><span>Detalles de partida disponibles</span><b>${integer(state.stats.coverage.detailGames)} / ${integer(s.total)}</b></div><div class="kpi-inline"><span>Sin resultado válido</span><b>${integer(s.invalid+s.unknown)}</b></div><p class="footnote">${!s.durationKnown?'No hay duraciones disponibles.':s.durationSource==='game_clock'?'Duraciones del reloj de la partida.':s.durationSource==='mixed'?`${integer(s.gameClockKnown)} duraciones del reloj de partida y ${integer(s.historyDurationKnown)} del tiempo transcurrido del historial.`:'La duración procede del tiempo transcurrido del historial, que puede diferir del reloj dentro del juego.'} Los datos que AoE4 World no publica se muestran como «n.d.».</p></div><div class="panel" data-overview-extra="recent"><div class="panel-top"><h2>Últimas partidas</h2><button class="small quiet" data-go="register">Abrir registro →</button></div>${recent.length?`<div class="activity" aria-label="Últimas treinta partidas, de la más antigua a la más reciente">${[...recent].reverse().map(g=>`<span class="${g.result}" title="${day(g.localDate)} · ${escapeHTML(g.opponentName)} · ${resultName(g)}"></span>`).join('')}</div><div class="legend"><span><i style="background:var(--green)"></i>Victoria</span><span><i style="background:#c97072"></i>Derrota</span><span><i style="background:#45556b"></i>Sin resultado</span></div><p class="footnote">Más reciente: ${day(recent[0].localDate)} · ${escapeHTML(recent[0].mapName)} · ${resultTag(recent[0])}</p>`:tableEmpty('No hay partidas en esta selección.')}</div></div>
     </div>
-    <div id="overview-civilizations"></div><div id="overview-opponents" class="overview-opponents-section"${state.opponentsExpanded?'':' hidden'}></div>`;
+    <div id="overview-civilizations"></div><div id="overview-opponents" class="overview-opponents-section"${state.opponentsExpanded?'':' hidden'}></div><section id="overview-matchup-registry" class="overview-matchup-section" aria-labelledby="matchup-registry-title" hidden></section>`;
   if(seasonPanel)$('#overview-seasons-slot').replaceWith(seasonPanel);
   if(distributionPanel)$('#overview-distribution-slot').replaceWith(distributionPanel);
   if(restoreFocus&&focused?.isConnected)focused.focus({preventScroll:true});
-  renderCivs();renderOpponents();mountOverviewCharts();window.__statsLayout?.flush();
+  renderCivs();renderOpponents();renderMatchupRegistry();mountOverviewCharts();window.__statsLayout?.flush();
 }
 
 function renderCivs(){
@@ -2357,13 +2381,13 @@ function renderCivs(){
       <tr class="civ-flag-row">${civs.map(c=>`<th scope="col" data-opponent-civ="${escapeHTML(c.id)}" title="${escapeHTML(c.name)}">${civHTML(c.id,c.name,c.flag,true)}<span class="civ-code">${escapeHTML(c.name).split(' ').map(w=>w.slice(0,3)).slice(0,2).join(' ')}</span></th>`).join('')}<th scope="col" class="civ-repeat-header summary-start" aria-label="Civilización usada" title="Civilización usada"></th><th scope="col">Partidas</th><th scope="col">Victorias</th><th scope="col">Derrotas</th><th scope="col">% victorias</th><th scope="col">Uso</th><th scope="col">Duración media</th></tr></thead>
       <tbody class="civ-matchups">${civs.map((c,index)=>{
         const a=summaries.get(c.id);
-        return `<tr data-civ="${escapeHTML(c.id)}">${index===0?`<th scope="rowgroup" rowspan="${civs.length}" class="civ-axis-label"><span>civilización usada</span></th>`:''}<th class="civ-row-label" scope="row">${civHTML(c.id,c.name,c.flag)}</th>${civs.map(o=>cellRate(lookup.get(`${c.id}|${o.id}`),state.matrixMode)).join('')}<td class="civ-own-repeat summary-start" data-own-civ="${escapeHTML(c.id)}" title="${escapeHTML(c.name)}">${civFlagOnly(c)}</td><td class="summary-stat">${integer(a?.total)}</td><td class="summary-stat good">${integer(a?.wins)}</td><td class="summary-stat bad">${integer(a?.losses)}</td><td class="summary-stat gold rate">${percent(a?.winRate)}</td><td class="summary-stat">${percent(a?.usageRate)}</td><td class="summary-stat" title="${escapeHTML(a?.durationLabel||'Duración no disponible')}">${duration(a?.averageDurationSeconds)}</td></tr>`;
+        return `<tr data-civ="${escapeHTML(c.id)}">${index===0?`<th scope="rowgroup" rowspan="${civs.length}" class="civ-axis-label"><span>civilización usada</span></th>`:''}<th class="civ-row-label" scope="row">${civHTML(c.id,c.name,c.flag)}</th>${civs.map(o=>matchupCell(lookup.get(`${c.id}|${o.id}`),c,o)).join('')}<td class="civ-own-repeat summary-start" data-own-civ="${escapeHTML(c.id)}" title="${escapeHTML(c.name)}">${civFlagOnly(c)}</td><td class="summary-stat">${integer(a?.total)}</td><td class="summary-stat good">${integer(a?.wins)}</td><td class="summary-stat bad">${integer(a?.losses)}</td><td class="summary-stat gold rate">${percent(a?.winRate)}</td><td class="summary-stat">${percent(a?.usageRate)}</td><td class="summary-stat" title="${escapeHTML(a?.durationLabel||'Duración no disponible')}">${duration(a?.averageDurationSeconds)}</td></tr>`;
       }).join('')}</tbody>
       <tbody class="civ-repeat-flags"><tr><th class="civ-summary-label" scope="row" colspan="2" aria-label="Civilización rival"></th>${civs.map(c=>`<th scope="col" data-opponent-civ="${escapeHTML(c.id)}" title="${escapeHTML(c.name)}">${civFlagOnly(c)}</th>`).join('')}<td class="civ-own-repeat summary-start"></td>${Array.from({length:6},()=>'<td></td>').join('')}</tr></tbody>
       <tbody class="opponent-civ-summary">${opponentStats.map(stat=>`<tr data-opponent-stat="${stat.key}"><th scope="row" class="civ-summary-label" colspan="2">${stat.label}</th>${civs.map(c=>{const a=opponents.get(c.id);return `<td data-opponent-civ="${escapeHTML(c.id)}" class="opponent-stat ${stat.css}" title="${escapeHTML(c.name)} · ${integer(a.total)} partidas · ${integer(a.valid)} con resultado conocido">${stat.key==='winRate'?percent(a.winRate):integer(a[stat.key])}</td>`;}).join('')}<td class="civ-own-repeat summary-start"></td>${Array.from({length:6},()=>'<td></td>').join('')}</tr>`).join('')}</tbody>
       <tfoot><tr class="civ-grand-total"><th scope="row" class="civ-summary-label" colspan="2">TOTAL</th>${civs.map(()=>'<td></td>').join('')}<td class="civ-own-repeat summary-start"></td><td class="summary-stat">${integer(s.summary.total)}</td><td class="summary-stat good">${integer(s.summary.wins)}</td><td class="summary-stat bad">${integer(s.summary.losses)}</td><td></td><td></td><td class="summary-stat" title="Tiempo acumulado · ${integer(s.summary.durationKnown)} partidas con duración conocida · ${escapeHTML(s.summary.durationLabel||'Duración no disponible')}">${duration(s.summary.durationSeconds)}</td></tr></tfoot>
     </table></div>
-    <p class="footnote">Pasa el ratón sobre un cruce para ver victorias, derrotas y número de partidas. «—» indica que no hay partidas; «n.a.», que no hay resultados conocidos. Las columnas de la derecha resumen la civilización usada. Las cuatro filas inferiores muestran tus resultados contra la civilización de cada bandera, sumando todas las civilizaciones que has usado.</p>
+    <p class="footnote">Pulsa un cruce para abrir su registro de partidas al final de esta página. Pasa el ratón para ver victorias, derrotas y número de partidas. «—» indica que no hay partidas; «n.a.», que no hay resultados conocidos. Las columnas de la derecha resumen la civilización usada. Las cuatro filas inferiores muestran tus resultados contra la civilización de cada bandera, sumando todas las civilizaciones que has usado.</p>
     <p class="footnote">Los porcentajes de victoria utilizan sólo victorias y derrotas. El uso se calcula sobre todas las partidas de la selección y la duración media sobre las duraciones conocidas. En TOTAL, la duración es el tiempo acumulado. El desplegable cambia el cruce; los resúmenes de la derecha y de abajo conservan su significado. Desplaza la tabla horizontalmente si no cabe completa.</p>
   </div>`;
   $('#matrix-mode').value=state.matrixMode;
@@ -2419,13 +2443,13 @@ function registryPlayerLink(profileId,name){
   return `<a class="registry-player-link" href="estadisticas.html?${escapeHTML(query.toString())}" title="Ver estadísticas 1v1 de ${label}">${label}</a>`;
 }
 function displayRegistry(column,value,g){if(value==null||value==='')return '<span class="muted">n.d.</span>';if(column.key==='N')return registryPlayerLink(g.opponentId,value);if(column.key==='J')return resultTag(g);if(column.key==='H')return civHTML(g.civId,g.civName,g.civFlag);if(column.key==='I')return civHTML(g.opponentCivId,g.opponentCivName,g.opponentCivFlag);if(column.key==='B')return day(value);if(column.kind==='duration'||['P','BE','BF','BG','BH','BI','BJ'].includes(column.key))return typeof value==='number'?duration(value):escapeHTML(value);if(['CC'].includes(column.key))return percent(value*100);if(column.key==='O')return typeof value==='number'?value.toLocaleString('es-ES',{maximumFractionDigits:6}):escapeHTML(value);if(typeof value==='number')return integer(value);return escapeHTML(value);}
-function registerColumns(){return state.registerGroup==='Resumen'?REGISTRY_COLUMNS.filter(c=>summaryKeys.includes(c.key)):state.registerGroup==='Todos los datos'?REGISTRY_COLUMNS:REGISTRY_COLUMNS.filter(c=>c.group===state.registerGroup);}
+function registerColumns(group=state.registerGroup){return group==='Resumen'?REGISTRY_COLUMNS.filter(c=>summaryKeys.includes(c.key)):group==='Todos los datos'?REGISTRY_COLUMNS:REGISTRY_COLUMNS.filter(c=>c.group===group);}
 function pageGames(){return state.stats.recentGames.slice(state.page*state.pageSize,(state.page+1)*state.pageSize);}
 function detailIntro(){const local=location.hostname==='127.0.0.1';return `<div class="data-disclaimer">${local?'Puedes completar los detalles públicos de cada partida o los de esta página. Se guardarán en este navegador para reutilizarlos.':'Para consultar recursos, avances y edificios distintivos, abre <span class="note-strong">Abrir estadisticas.cmd</span> de la misma carpeta. El HTML por sí solo consulta el historial y las estadísticas generales.'} Los resúmenes privados o no disponibles se conservan como «n.d.», sin suponer ceros.</div>`;}
-function registryBlock(games,columns,index){
-  const first=state.page*state.pageSize+index*25+1,last=first+games.length-1;
+function registryBlock(games,columns,index,{page=state.page,group=state.registerGroup}={}){
+  const first=page*state.pageSize+index*25+1,last=first+games.length-1;
   const label=games.length?`Partidas ${integer(first)}–${integer(last)}`:'Sin más partidas en esta página';
-  const summary=state.registerGroup==='Resumen';
+  const summary=group==='Resumen';
   return `<section class="registry-block" aria-label="${label}"><div class="table-wrap"><table class="registry sticky-first${summary?' registry-summary':''}"><caption>${label}</caption>${summary?`<colgroup><col class="registry-detail-col">${columns.map(c=>`<col class="registry-col-${c.key}">`).join('')}</colgroup>`:''}<thead><tr><th scope="col">Detalle</th>${columns.map(c=>`<th scope="col" title="Columna ${c.key} · ${escapeHTML(c.label)} · ${escapeHTML(c.unit||c.group)}">${escapeHTML(summary&&c.key==='A'?'N.º':c.label)}${c.key==='P'?'<br><small>fuente indicada en cada celda</small>':''}</th>`).join('')}</tr></thead><tbody>${games.map(g=>`<tr data-game-id="${escapeHTML(g.id)}"><td><button class="cell-detail" type="button" data-detail="${g.id}">${g.detailAvailable?'Ver ✓':'Consultar'}</button></td>${columns.map(c=>`<td class="registry-field-${c.key}" title="${c.key==='P'?escapeHTML(g.durationLabel):escapeHTML(g.registry[c.key]??c.label)}">${displayRegistry(c,g.registry[c.key],g)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
 }
 function renderRegister(){
@@ -2433,6 +2457,47 @@ function renderRegister(){
   state.page=Math.max(0,Math.min(state.page,pages-1));
   const games=pageGames(),columns=registerColumns(),groups=['Resumen',...new Set(REGISTRY_COLUMNS.map(c=>c.group)),'Todos los datos'];
   $('#view-register').innerHTML=`<div class="panel full registry-panel"><div class="table-tools"><div><h2>Registro de partidas 1v1</h2><span class="muted">50 partidas por página · De más reciente a más antigua, primero el bloque izquierdo</span></div><div class="group"><label for="registry-group">Columnas</label><select id="registry-group">${groups.map(g=>`<option${g===state.registerGroup?' selected':''}>${escapeHTML(g)}</option>`).join('')}</select><button class="small" type="button" data-complete-page${state.detailController?' disabled':''}>Completar detalles de esta página</button></div></div>${detailIntro()}${games.length?`<div class="registry-columns">${registryBlock(games.slice(0,25),columns,0)}${registryBlock(games.slice(25),columns,1)}</div>`:tableEmpty('No hay partidas en esta selección.')}<div class="pager"><span class="left">${integer(total?state.page*state.pageSize+1:0)}–${integer(Math.min(total,(state.page+1)*state.pageSize))} de ${integer(total)}</span><button class="small" data-page="prev"${state.page===0?' disabled':''}>← Más recientes</button><span>${state.page+1} / ${pages}</span><button class="small" data-page="next"${state.page+1>=pages?' disabled':''}>Más antiguas →</button></div>${state.snapshot?.hasMore?'<p class="footnote"><button class="small" data-load-more>Cargar más historial antiguo</button></p>':''}<p class="footnote">«n.d.» = AoE4 World no publica ese dato o aún no se ha consultado su resumen. Los recursos son los recolectados, nunca los gastados. Los máximos de alimento/madera son tasas por minuto registradas en las muestras del resumen. Las fechas y horas se muestran en Madrid.</p></div>`;
+}
+function matchupGames(){
+  const pair=state.matchup;
+  return pair&&pair.profileId===String(state.profile?.profile_id)?state.stats.recentGames.filter(game=>game.civId===pair.civId&&game.opponentCivId===pair.opponentCivId):[];
+}
+function matchupPageGames(){return matchupGames().slice(state.matchup.page*state.pageSize,(state.matchup.page+1)*state.pageSize);}
+function syncMatchupSelection(){
+  document.querySelectorAll('.matchup-button').forEach(button=>button.setAttribute('aria-pressed',String(Boolean(state.matchup&&state.matchup.profileId===String(state.profile?.profile_id)&&button.dataset.matchupCiv===state.matchup.civId&&button.dataset.matchupOpponent===state.matchup.opponentCivId))));
+}
+function returnToMatchup(){
+  const pair=state.matchup;if(!pair)return;
+  const button=[...document.querySelectorAll('.matchup-button')].find(button=>button.dataset.matchupCiv===pair.civId&&button.dataset.matchupOpponent===pair.opponentCivId);
+  button?.focus({preventScroll:true});
+  button?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center',inline:'nearest'});
+}
+function openMatchup(civId,opponentCivId){
+  if(!state.stats||!state.profile?.profile_id||![civId,opponentCivId].every(id=>state.stats.options.civilizations.some(civ=>civ.id===id)))return;
+  state.matchup={profileId:String(state.profile.profile_id),civId,opponentCivId,page:0,group:'Resumen',filterKey:JSON.stringify(state.filters)};
+  syncMatchupSelection();renderMatchupRegistry();
+  $('#matchup-registry-title')?.focus({preventScroll:true});
+  $('#overview-matchup-registry')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+function renderMatchupRegistry(){
+  const host=$('#overview-matchup-registry');if(!host)return;
+  const pair=state.matchup;
+  if(!pair||pair.profileId!==String(state.profile?.profile_id)){host.hidden=true;host.replaceChildren();return;}
+  const filterKey=JSON.stringify(state.filters);
+  if(pair.filterKey!==filterKey){pair.filterKey=filterKey;pair.page=0;}
+  const all=matchupGames(),total=all.length,pages=Math.max(1,Math.ceil(total/state.pageSize));
+  pair.page=Math.max(0,Math.min(pair.page,pages-1));
+  const games=matchupPageGames(),columns=registerColumns(pair.group),groups=['Resumen',...new Set(REGISTRY_COLUMNS.map(c=>c.group)),'Todos los datos'];
+  const civ=state.stats.options.civilizations.find(c=>c.id===pair.civId),opponent=state.stats.options.civilizations.find(c=>c.id===pair.opponentCivId),results=aggregate(all);
+  host.hidden=false;
+  host.innerHTML=`<div class="panel full registry-panel matchup-registry-panel">
+    <div class="table-tools"><div><h2 id="matchup-registry-title" tabindex="-1">Registro del cruce · ${escapeHTML(civ?.name||pair.civId)} contra ${escapeHTML(opponent?.name||pair.opponentCivId)}</h2><span class="muted">${escapeHTML(state.profile.name||`Jugador ${pair.profileId}`)} · ${kindLabel(state.filters.kind)} · ${integer(total)} partidas · <span class="good">${integer(results.wins)} victorias</span> · <span class="bad">${integer(results.losses)} derrotas</span>${total>results.valid?` · ${integer(total-results.valid)} sin resultado válido`:''}</span></div><div class="group"><button class="small quiet" type="button" data-return-matchup>Volver al cruce ↑</button><button class="small quiet" type="button" data-close-matchup>Cerrar registro</button></div></div>
+    <div class="matchup-selection"><span>Tu civilización: ${civHTML(pair.civId,civ?.name,civ?.flag)}</span><span>Rival: ${civHTML(pair.opponentCivId,opponent?.name,opponent?.flag)}</span></div>
+    <p class="footnote">Se muestran sólo las partidas de este cruce dentro de los filtros activos. Hasta 50 por página, de más reciente a más antigua; primero el bloque izquierdo.${!state.snapshot?.complete?' El historial está incompleto: sólo se incluyen las partidas cargadas.':''}</p>
+    ${total?`<div class="table-tools"><div class="group"><label for="matchup-registry-group">Columnas</label><select id="matchup-registry-group">${groups.map(group=>`<option${group===pair.group?' selected':''}>${escapeHTML(group)}</option>`).join('')}</select><button class="small" type="button" data-complete-matchup${state.detailController?' disabled':''}>Completar detalles de esta página</button></div></div>${detailIntro()}<div class="registry-columns">${registryBlock(games.slice(0,25),columns,0,pair)}${registryBlock(games.slice(25),columns,1,pair)}</div>`:tableEmpty('No hay partidas de esta combinación con los filtros actuales.')}
+    <div class="pager"><span class="left" role="status">${integer(total?pair.page*state.pageSize+1:0)}–${integer(Math.min(total,(pair.page+1)*state.pageSize))} de ${integer(total)}</span><button class="small" type="button" data-matchup-page="prev"${pair.page===0?' disabled':''}>← Más recientes</button><span>${pair.page+1} / ${pages}</span><button class="small" type="button" data-matchup-page="next"${pair.page+1>=pages?' disabled':''}>Más antiguas →</button></div>
+    ${state.snapshot?.hasMore?'<p class="footnote"><button class="small" type="button" data-load-more>Cargar más historial antiguo</button></p>':''}
+  </div>`;
 }
 async function completeDetails(games,{dialog=false}={}){
   if(state.detailController)return;
@@ -2468,7 +2533,7 @@ async function completeDetails(games,{dialog=false}={}){
     render();status('#load-status',`${integer(completed)} detalles añadidos${unavailable?` · ${integer(unavailable)} no disponibles`:''}.`);
     if(dialog&&games[0])renderDialog(games[0].id);
   }catch(error){if(request===state.request){render();status('#load-status',error.name==='AbortError'?'Consulta detenida. Se conservan los datos recibidos.':error.message);}}
-  finally{if(state.detailController===controller){state.detailController=null;$('#cancel').hidden=!state.busy;if(state.tab==='register')renderRegister();scheduleAutoUpdate();}}
+  finally{if(state.detailController===controller){state.detailController=null;$('#cancel').hidden=!state.busy;if(state.tab==='register')renderRegister();else if(state.tab==='overview')renderMatchupRegistry();scheduleAutoUpdate();}}
 }
 function renderDialog(gameId){const g=state.games.find(g=>g.id===String(gameId));if(!g)return;state.dialogGameId=g.id;$('#dialog-title').textContent=`${g.civName} vs ${g.opponentCivName}`;$('#dialog-subtitle').textContent=`${day(g.localDate)} ${g.localTime||''} (Madrid) · ${g.mapName} · ${g.opponentName}`;const columns=REGISTRY_COLUMNS.filter(c=>!['A','O'].includes(c.key));$('#dialog-content').innerHTML=`<div class="table-tools"><div class="group">${resultTag(g)}<span class="badge">Partida ${g.id}</span></div><div class="group"><a href="${g.sourceUrl}" target="_blank" rel="noopener noreferrer">Abrir en AoE4 World ↗</a>${!g.detailAvailable&&g.validResult?`<button class="small primary" data-load-one="${g.id}">Cargar detalle público</button>`:''}</div></div>${!g.detailAvailable?detailIntro():`<p class="footnote" style="margin-bottom:15px">Detalle público consultado. Duración: ${duration(g.durationSeconds)} (${escapeHTML(g.durationLabel)}). Tiempo transcurrido del historial: ${duration(g.historyDurationSeconds)}.</p>`}<div class="table-wrap"><table><thead><tr><th>Dato</th><th>Valor</th></tr></thead><tbody>${columns.map(c=>`<tr><td class="name">${escapeHTML(c.label)}${c.unit?` <small class="muted">(${escapeHTML(c.unit)})</small>`:''}</td><td class="name">${displayRegistry(c,g.registry[c.key],g)}</td></tr>`).join('')}</tbody></table></div>`;}
 function openDialog(gameId){renderDialog(gameId);if(!$('#game-dialog').open)$('#game-dialog').showModal();}
@@ -2498,8 +2563,17 @@ $('.tabs').addEventListener('keydown',e=>{const buttons=[...document.querySelect
 $('#filter-opponent-name').addEventListener('input',e=>{if(e.isComposing)return;state.filters=readFilters();state.page=0;render();});
 $('.filters').addEventListener('change',e=>{if(e.target.id==='filter-opponent-name')return;state.filters=readFilters();if(e.target.id==='filter-kind'){state.filters.season='all';$('#filter-season').value='all';state.page=0;if(state.profile?.profile_id)loadPlayer(state.profile.profile_id,{kind:state.filters.kind});return;}if(state.filters.from&&state.filters.to&&state.filters.from>state.filters.to){showNotice('La fecha inicial debe ser anterior o igual a la final.','warning');return;}showNotice();state.page=0;render();});
 $('#filter-reset').addEventListener('click',resetFilters);$('#cancel').addEventListener('click',()=>{state.sync.stopped=true;clearAutoUpdate();state.controller?.abort();state.detailController?.abort();});$('#export-csv').addEventListener('click',exportCSV);$('#dialog-close').addEventListener('click',()=>$('#game-dialog').close());$('#game-dialog').addEventListener('click',e=>{if(e.target===$('#game-dialog'))$('#game-dialog').close();});
+document.addEventListener('click',e=>{
+  const cell=e.target.closest('.matchup-button');
+  if(cell){openMatchup(cell.dataset.matchupCiv,cell.dataset.matchupOpponent);return;}
+  if(e.target.closest('[data-return-matchup]')){returnToMatchup();return;}
+  if(e.target.closest('[data-close-matchup]')){returnToMatchup();state.matchup=null;syncMatchupSelection();renderMatchupRegistry();return;}
+  if(e.target.closest('[data-complete-matchup]')&&state.matchup){completeDetails(matchupPageGames());return;}
+  const pager=e.target.closest('[data-matchup-page]');
+  if(pager&&state.matchup){state.matchup.page+=pager.dataset.matchupPage==='next'?1:-1;renderMatchupRegistry();}
+});
 document.addEventListener('click',e=>{const openOpponents=e.target.closest('[data-scroll-opponents]');if(openOpponents){state.opponentsExpanded=true;renderOpponents();openOpponents.setAttribute('aria-expanded','true');$('#overview-opponents')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}const go=e.target.closest('[data-go]');if(go){selectTab(go.dataset.go);}const detail=e.target.closest('[data-detail]');if(detail)openDialog(detail.dataset.detail);const one=e.target.closest('[data-load-one]');if(one){const g=state.games.find(x=>x.id===one.dataset.loadOne);if(g)completeDetails([g],{dialog:true});}if(e.target.closest('[data-complete-page]'))completeDetails(pageGames());if(e.target.closest('[data-load-more]'))loadPlayer(state.profile.profile_id,{loadMore:true});const pager=e.target.closest('[data-page]');if(pager){state.page+=pager.dataset.page==='next'?1:-1;renderRegister();}});
-document.addEventListener('change',e=>{if(e.target.id==='matrix-mode'){state.matrixMode=e.target.value;renderCivs();}if(e.target.id==='map-mode'){state.mapMode=e.target.value;renderMaps();}if(e.target.id==='registry-group'){state.registerGroup=e.target.value;renderRegister();}});
+document.addEventListener('change',e=>{if(e.target.id==='matrix-mode'){state.matrixMode=e.target.value;renderCivs();}if(e.target.id==='map-mode'){state.mapMode=e.target.value;renderMaps();}if(e.target.id==='registry-group'){state.registerGroup=e.target.value;renderRegister();}if(e.target.id==='matchup-registry-group'&&state.matchup){state.matchup.group=e.target.value;renderMatchupRegistry();}});
 document.addEventListener('input',e=>{if(e.target.id==='opponent-search'){state.opponentSearch=e.target.value;renderOpponentsTable();}});
 // Testing hooks contain only pure model/state readers; no sample data is loaded automatically.
 Object.defineProperty(window,'__aoeStats',{value:{getState:()=>state,parseProfile,csvCell,selectTab,render,loadPlayer,runAutoUpdate,scheduleAutoUpdate}});
@@ -2514,6 +2588,7 @@ window.addEventListener('pagehide',()=>{clearAutoUpdate();dismissPlayerLookup();
 const pageQuery=new URL(location.href).searchParams;let initialKind=pageQuery.get('kind');if(!initialKind){try{initialKind=localStorage.getItem('hydrus.stats.lastKind');}catch{}}if(['all','rm_1v1','qm_1v1'].includes(initialKind)){state.filters.kind=initialKind;$('#filter-kind').value=initialKind;}let requested=pageQuery.get('player');
 if(!requested){try{requested=localStorage.getItem('hydrus.stats.lastProfile');}catch{}}
 if(requested&&parseProfile(requested)){ $('#player-search').value=requested; loadPlayer(parseProfile(requested)); }
+
 
 return {};
 })();
